@@ -1,0 +1,50 @@
+; Stars falling past up to seven moving centres of gravity, four stars at a time.
+; Six columns of f32, one MiB apart: x, y, z, then vx, vy, vz. Room for 262,144 stars.
+; The centres are simply the first stars in the columns, so the same loop moves them too.
+; G times mass sits at 0x600000 and softening squared at 0x600020, one f32 per centre.
+; step(star bytes, centre bytes, dt)
+0000: 00 61 73 6d 01 00 00 00
+0008: 01 07 01 60 03 7f 7f 7d 00                                  ; (i32, i32, f32) -> ()
+0011: 03 02 01 00
+0015: 05 04 01 01 61 61                                           ; 97 pages, fixed
+001b: 07 11
+001d: 02 04 73 74 65 70 00 00                                     ; step
+0025: 06 6d 65 6d 6f 72 79 02 00                                  ; memory
+002e: 0a 81 03 01 fe 02
+0034: 02 02 7f 0a 7b                                              ; star, centre; x y z vx vy vz dx dy dz pull
+0039: 02 40 03 40
+003d: 20 03 41 80 80 c0 00 4f 0d 01                               ; never past the end of a column
+0047: 20 03 20 00 4f 0d 01
+004e: 20 03 fd 00 04 00 21 05                                     ; x
+0056: 20 03 fd 00 04 80 80 40 21 06                               ; y
+0060: 20 03 fd 00 04 80 80 80 01 21 07                            ; z
+006b: 20 03 fd 00 04 80 80 c0 01 21 08                            ; vx
+0076: 20 03 fd 00 04 80 80 80 02 21 09                            ; vy
+0081: 20 03 fd 00 04 80 80 c0 02 21 0a                            ; vz
+008c: 41 00 21 04
+0090: 02 40 03 40
+0094: 20 04 41 1c 4f 0d 01                                        ; seven at most
+009b: 20 04 20 01 4f 0d 01
+00a2: 20 04 fd 09 02 00 20 05 fd e5 01 22 0b                      ; dx to this centre
+00af: 20 0b fd e6 01
+00b4: 20 04 fd 09 02 80 80 40 20 06 fd e5 01 22 0c                ; dy
+00c3: 20 0c fd e6 01 fd e4 01
+00cb: 20 04 fd 09 02 80 80 80 01 20 07 fd e5 01 22 0d             ; dz
+00db: 20 0d fd e6 01 fd e4 01
+00e3: 20 04 fd 09 02 a0 80 80 03 fd e4 01 22 0e                   ; squared distance, softened
+00f1: fd e3 01 20 0e fd e6 01 21 0e                               ; cubed
+00fb: 20 04 2a 02 80 80 80 03 20 02 94 fd 13                      ; G m dt
+0108: 20 0e fd e7 01 21 0e
+010f: 20 08 20 0b 20 0e fd e6 01 fd e4 01 21 08                   ; fall towards it
+011d: 20 09 20 0c 20 0e fd e6 01 fd e4 01 21 09
+012b: 20 0a 20 0d 20 0e fd e6 01 fd e4 01 21 0a
+0139: 20 04 41 04 6a 21 04
+0140: 0c 00 0b 0b
+0144: 20 03 20 08 fd 0b 04 80 80 c0 01
+014f: 20 03 20 09 fd 0b 04 80 80 80 02
+015a: 20 03 20 0a fd 0b 04 80 80 c0 02
+0165: 20 03 20 05 20 08 20 02 fd 13 fd e6 01 fd e4 01 fd 0b 04 00 ; move by v dt
+0179: 20 03 20 06 20 09 20 02 fd 13 fd e6 01 fd e4 01 fd 0b 04 80 80 40
+018f: 20 03 20 07 20 0a 20 02 fd 13 fd e6 01 fd e4 01 fd 0b 04 80 80 80 01
+01a6: 20 03 41 10 6a 21 03
+01ad: 0c 00 0b 0b 0b

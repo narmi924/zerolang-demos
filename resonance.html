@@ -26,11 +26,11 @@ header{justify-content:space-between;min-height:clamp(68px,10vh,100px);border-bo
 .brand{gap:9px;font-size:17px;font-weight:600;line-height:1;letter-spacing:-.035em}
 .brand svg{color:var(--accent)}
 .brand span{font-weight:400;color:var(--soft);letter-spacing:-.015em}
-nav{align-self:stretch;gap:clamp(22px,3vw,50px);margin-left:auto}
+nav{align-self:stretch;gap:clamp(14px,1.9vw,32px);margin-left:auto}
 nav a{position:relative;font-size:14px;color:var(--soft)}
 nav a[aria-current]{color:var(--ink)}
 nav a[aria-current]::after{content:"";position:absolute;bottom:-1px;inset-inline:0;height:2px;background:var(--accent)}
-.language{gap:13px;color:var(--soft);font-size:13px;line-height:1.25;margin-left:1vw}
+.language{flex:none;white-space:nowrap;gap:13px;color:var(--soft);font-size:13px;line-height:1.25;margin-left:1vw}
 .language::before{content:"";height:15px;width:1px;background:var(--rule);margin-right:clamp(6px,1vw,24px)}
 .language button[aria-pressed=true]{color:var(--ink);font-weight:600}
 main{
@@ -72,7 +72,7 @@ output{white-space:nowrap;text-align:right;font:inherit;min-width:4.5em}
 @media(max-width:900px){
   body>header,main{width:min(91%,740px)}
   header{gap:18px;min-height:66px}
-  .brand span{display:none}
+  .brand div{display:none}
   main{grid-template-columns:minmax(0,1fr);grid-template-areas:"intro" "art" "controls" "actions" "facts";align-content:start;padding:clamp(22px,4svh,46px) 0 24px}
   .intro{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:0 32px;margin-bottom:26px}
   h1,:lang(zh-CN) h1{font-size:48px;margin:0}
@@ -86,8 +86,10 @@ output{white-space:nowrap;text-align:right;font:inherit;min-width:4.5em}
   header{min-height:60px;gap:12px}
   .brand{font-size:15px;gap:5px}
   .brand svg{width:20px}
-  nav{gap:14px}
+  nav{gap:16px;min-width:0;overflow-x:auto;scrollbar-width:none;mask-image:linear-gradient(90deg,#000 86%,#0000)}
+  nav::after{content:"";flex:0 0 9%}
   nav a,.language{font-size:13px}
+  nav a{flex:none}
   .language{gap:9px;margin:0}
   .language::before{display:none}
   .intro{display:block;margin-bottom:19px}
@@ -104,20 +106,23 @@ output{white-space:nowrap;text-align:right;font:inherit;min-width:4.5em}
   .tools{margin-top:16px}
   .actions{margin-top:8px}
 }
-@media(max-width:420px){.brand div{display:none}}
+@media(max-width:560px){.brand div{display:none}}
 @media(max-width:365px){nav{gap:10px}.language{gap:6px}.tools{gap:8px}}
 </style>
 </head>
 <body>
 <header>
-  <div class="brand">
+  <a class="brand" href="https://github.com/vercel-labs/zerolang">
     <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
       <path d="M2 8c7 0 8-7 15-4s6 7 6 7M3 15c6 0 8-9 14-6s5 8 5 8M5 21c5 0 7-9 12-7s2 8 2 8"/>
     </svg>
-    <div>zerolang <span>demos</span></div>
-  </div>
+    <div><span data-zh="基于">made with</span> zerolang</div>
+  </a>
   <nav aria-label="Experiments">
-    <a href="index.html" data-zh="水波">Waves</a>
+    <a href="index.html" data-zh="星系">Galaxies</a>
+    <a href="regrow.html" data-zh="再生">Axolotl</a>
+    <a href="zheng.html" data-zh="古筝">Strings</a>
+    <a href="tide.html" data-zh="水波">Waves</a>
     <a href="faces.html" data-zh="雕塑">Sculpture</a>
     <a href="resonance.html" aria-current="page" data-zh="沙粒">Sand</a>
   </nav>
@@ -187,6 +192,7 @@ function localize(){
   }
   for(const button of all('[data-lang]'))button.setAttribute('aria-pressed',button.dataset.lang===lang);
   for(const link of all('nav a'))link.hash=lang;
+  $('nav [aria-current]').scrollIntoView({inline:'nearest',block:'nearest'});
   $('nav').setAttribute('aria-label',tr('Experiments','实验'));
   $('.language').setAttribute('aria-label',tr('Language','语言'));
   label($('.facts a'),tr('Download the hand-written Wasm source (.hex)','下载手写的 Wasm 源码（.hex）'));

@@ -1,0 +1,62 @@
+; Twenty-one strings on one soundboard, 48,000 steps a second.
+; A string is a loop of samples, its slope over one full round trip between bridge and nut.
+; Each step reads four neighbouring samples from one round trip ago, weighs them with the
+; string's taps (pitch, brightness, decay), and writes the result back as the newest sample.
+; All strings share the bridge, so every string hears a little of the others.
+; 0x00000 mixed output, 128 frames of four f32
+; 0x00800 64 bytes per string: four taps, four output levels, round trip in bytes
+; 0x10000 8 KiB per string: a 1024-sample loop stored twice, so a read never wraps
+0000: 00 61 73 6d 01 00 00 00
+0008: 01 0c 02
+000b: 60 04 7f 7f 7d 7d 00                            ; (i32, i32, f32, f32) -> ()
+0012: 60 01 7f 00                                     ; (i32) -> ()
+0016: 03 03 02 00 01
+001b: 05 04 01 01 05 05                               ; 5 pages, fixed
+0021: 06 0e 02
+0024: 7f 01 41 00 0b                                  ; newest sample, as a byte offset into the loop
+0029: 7d 01 43 00 00 00 00 0b                         ; what the bridge felt last step
+0031: 07 19 03
+0034: 05 70 6c 75 63 6b 00 00                         ; pluck(string, finger in bytes, slope on either side)
+003c: 04 70 6c 61 79 00 01                            ; play(frames)
+0043: 06 6d 65 6d 6f 72 79 02 00                      ; memory
+004c: 0a d5 02 02
+0050: 65
+0051: 02 02 7f 01 7d                                  ; offset, address, sample
+0056: 20 00 41 1f 71 41 06 74 21 00                   ; string number to its 64-byte row
+0060: 02 40 03 40
+0064: 20 04 41 80 20 4f 0d 01                         ; at most one whole loop
+006c: 20 04 20 00 28 02 a0 10 4f 0d 01                ; stop after one round trip
+0077: 20 00 41 07 74 23 00 20 04 6b 41 fc 1f 71 6a 22 05
+0088: 20 05 2a 02 80 80 04
+008f: 20 02 20 03 20 04 20 01 49 1b 92                ; add a kink where the finger was
+009a: 22 06 38 02 80 80 04
+00a1: 20 05 20 06 38 02 80 a0 04                      ; and the copy
+00aa: 20 04 41 04 6a 21 04
+00b1: 0c 00 0b 0b 0b
+00b6: ec 01
+00b8: 03 04 7f 02 7d 02 7b                            ; frame, string, loop, newest; sample, bridge; taps, mix
+00bf: 02 40 03 40
+00c3: 20 01 41 80 01 4f 0d 01                         ; 128 frames at most
+00cb: 20 01 20 00 4f 0d 01
+00d2: 23 00 41 04 6a 41 fc 1f 71 22 04 24 00
+00df: 41 00 21 02 43 00 00 00 00 21 06
+00ea: 43 00 00 00 00 fd 13 21 08
+00f3: 02 40 03 40
+00f7: 20 02 41 c0 0a 4f 0d 01                         ; 21 strings
+00ff: 20 02 41 07 74 21 03
+0106: 20 03 20 04 20 02 28 02 a0 10 6b 41 fc 1f 71 6a ; one round trip ago
+0116: fd 00 02 80 80 04
+011c: 20 02 fd 00 04 80 10 fd e6 01 21 07
+0128: 20 07 fd 1f 00 20 07 fd 1f 01 92
+0133: 20 07 fd 1f 02 92 20 07 fd 1f 03 92
+013f: 23 01 43 17 b7 d1 39 94 93 21 05                ; give 0.0004 of the bridge's motion back
+014a: 20 03 20 04 6a 22 03 20 05 38 02 80 80 04
+0158: 20 03 20 05 38 02 80 a0 04
+0161: 20 08 20 05 fd 13 20 02 fd 00 04 90 10 fd e6 01 fd e4 01 21 08
+0176: 20 06 20 05 92 21 06
+017d: 20 02 41 c0 00 6a 21 02
+0185: 0c 00 0b 0b
+0189: 20 06 24 01
+018d: 20 01 41 04 74 20 08 fd 0b 04 00
+0198: 20 01 41 01 6a 21 01
+019f: 0c 00 0b 0b 0b

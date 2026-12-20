@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#a3b898">
+<title>Regrow — Zerolang Demos</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#16231a;--soft:#3d5140;--rule:#3d514055;--serif:Georgia,"Times New Roman","Songti SC","Noto Serif CJK SC",SimSun,serif}
+html,body{height:100%}
+body{margin:0;background:#a3b898;color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden}
+button,a{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0;border-radius:0}
+button{min-height:42px;touch-action:manipulation}
+a{display:inline-flex;align-items:center;text-decoration:none}
+:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+svg{display:block;flex-shrink:0}
+canvas,#hand{position:fixed;inset:0;width:100%;height:100%}
+canvas{touch-action:none;cursor:crosshair}
+#hand path{stroke:#f7fbf2;stroke-width:2;transition:opacity .35s}
+#hand circle{fill:#f4f9ec30;stroke:#f4f9ec9c;stroke-width:1.2;transform-box:fill-box;transform-origin:center;animation:egg 2.2s ease-out forwards}
+@keyframes egg{0%{opacity:0;transform:scale(.4)}12%{opacity:1;transform:none}45%{opacity:1}100%{opacity:0;transform:scale(1.9)}}
+#hand{pointer-events:none;fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+header,footer{position:fixed;inset-inline:0;width:min(92%,1640px);margin-inline:auto;display:flex;align-items:center;pointer-events:none}
+header>*,footer button,footer a{pointer-events:auto}
+header{top:0;justify-content:space-between;min-height:clamp(62px,9vh,92px);gap:24px}
+.brand{display:flex;align-items:center;gap:9px;font-size:17px;font-weight:600;line-height:1;letter-spacing:-.035em}
+.brand span{font-weight:400;color:var(--soft);letter-spacing:-.015em}
+nav{display:flex;align-self:stretch;gap:clamp(14px,1.9vw,32px);margin-left:auto}
+nav a{font-size:14px;color:var(--soft)}
+nav a:hover{color:var(--ink)}
+nav a[aria-current]{color:var(--ink);font-weight:600}
+.language{display:flex;flex:none;white-space:nowrap;align-items:center;gap:13px;color:var(--soft);font-size:13px;line-height:1.25}
+.language::before{content:"";height:15px;width:1px;background:var(--rule);margin-right:clamp(2px,.8vw,14px)}
+.language button[aria-pressed=true]{color:var(--ink);font-weight:600}
+footer{bottom:clamp(22px,4.4vh,44px);align-items:flex-end;justify-content:space-between;gap:40px}
+h1{font:400 clamp(52px,5.6vw,92px)/1 var(--serif);letter-spacing:-.05em;margin:0 0 16px -.045em}
+:lang(zh-CN) h1{font-family:"STKaiti",KaiTi,"Songti SC",SimSun,serif;letter-spacing:.07em;font-size:clamp(48px,5.2vw,84px)}
+p{margin:0;font-size:clamp(15px,1.1vw,18px);line-height:1.6;max-width:46ch;text-wrap:pretty}
+:lang(zh-CN) p{line-height:1.8;max-width:29em}
+.tools{display:flex;align-items:center;gap:clamp(16px,1.8vw,30px);font-size:14px;white-space:nowrap}
+#again{padding:0 20px;height:44px;background:var(--ink);color:#e9f1e0;border-radius:3px;font-weight:600}
+#again:hover{background:#2c4232}
+#play{display:grid;place-items:center;width:42px;border:1px solid var(--ink);border-radius:50%}
+#play[aria-pressed=true] .play,#play[aria-pressed=false] .pause{display:none}
+.source{gap:9px;min-height:42px}
+.source:hover{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:1000px){.brand div{display:none}}
+@media(max-width:760px){
+  header{min-height:56px;gap:14px}
+  nav{min-width:0;overflow-x:auto;scrollbar-width:none;gap:18px;mask-image:linear-gradient(90deg,#000 86%,#0000)}
+  nav::after{content:"";flex:0 0 9%}
+  nav a{flex:none;font-size:13px}
+  .language{font-size:13px;gap:9px}
+  footer{flex-direction:column;align-items:stretch;gap:14px;bottom:18px}
+  h1,:lang(zh-CN) h1{font-size:46px;margin-bottom:8px}
+  p{font-size:14px}
+  .tools{justify-content:space-between;gap:10px;font-size:13px}
+}
+</style>
+</head>
+<body>
+<canvas role="img"></canvas>
+<svg id="hand" aria-hidden="true"><path/><g></g></svg>
+<header>
+  <a class="brand" href="https://github.com/vercel-labs/zerolang">
+    <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2 8c7 0 8-7 15-4s6 7 6 7M3 15c6 0 8-9 14-6s5 8 5 8M5 21c5 0 7-9 12-7s2 8 2 8"/></svg>
+    <div><span data-zh="基于">made with</span> zerolang</div>
+  </a>
+  <nav aria-label="Experiments">
+    <a href="index.html" data-zh="星系">Galaxies</a>
+    <a href="regrow.html" aria-current="page" data-zh="再生">Axolotl</a>
+    <a href="zheng.html" data-zh="古筝">Strings</a>
+    <a href="tide.html" data-zh="水波">Waves</a>
+    <a href="faces.html" data-zh="雕塑">Sculpture</a>
+    <a href="resonance.html" data-zh="沙粒">Sand</a>
+  </nav>
+  <div class="language" role="group" aria-label="Language">
+    <button type="button" lang="en" aria-label="English" data-lang="en">EN</button>
+    <button type="button" lang="zh-CN" aria-label="中文" data-lang="zh">中文</button>
+  </div>
+</header>
+<footer>
+  <div>
+    <h1 data-zh="再生">Regrow</h1>
+    <p data-zh="一个细胞长成一只六角恐龙。每个细胞都跑着同一个小小的神经网络，只看得见身边的八个邻居。切掉一块，它会自己长回来。点一下水面，再种一个。">One cell grows into an axolotl. Every cell runs the same small neural network and sees only its eight neighbours. Cut a piece off and it grows back. Tap the water to plant another.</p>
+  </div>
+  <div class="tools">
+    <button type="button" id="again" data-zh="从一个细胞开始">Start from one cell</button>
+    <button type="button" id="play" aria-pressed="true"><svg class="play" width="18" height="18" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M6 3.4 17 10 6 16.6Z"/></svg><svg class="pause" width="18" height="18" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5 4h3v12H5zm7 0h3v12h-3z"/></svg></button>
+    <a class="source" href="regrow.hex" download><span data-zh="746 字节核心">746-byte core</span><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 1v9m-4-4 4 4 4-4M2 11v3h12v-3"/></svg></a>
+  </div>
+</footer>
+<script type="module">
+const $=s=>document.querySelector(s),all=s=>document.querySelectorAll(s);
+const prefs='zerolang-demos-language';
+let language=location.hash.slice(1);
+if(!['en','zh'].includes(language)){try{language=localStorage.getItem(prefs)}catch{}}
+let zh=language==='zh';
+const tr=(en,cn)=>zh?cn:en;
+const play=$('#play'),stage=$('canvas'),note=$('p');
+let playing=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+function updatePlay(){
+  play.setAttribute('aria-pressed',playing);
+  play.title=playing?tr('Pause','暂停'):tr('Play','播放');play.setAttribute('aria-label',play.title);
+}
+function localize(){
+  const lang=tr('en','zh');
+  document.documentElement.lang=tr('en','zh-CN');
+  document.title=tr('Regrow — Zerolang Demos','再生 — Zerolang 实验');
+  for(const item of all('[data-zh]')){item.dataset.en??=item.textContent;item.textContent=tr(item.dataset.en,item.dataset.zh)}
+  for(const button of all('[data-lang]'))button.setAttribute('aria-pressed',button.dataset.lang===lang);
+  for(const link of all('nav a'))link.hash=lang;
+  stage.setAttribute('aria-label',tr('A pond with axolotls made of living cells. Drag to cut, tap the water to plant.','水塘里由活细胞组成的六角恐龙。拖动来切，点水面来种。'));
+  $('.source').title=tr('Download the Wasm source (.hex)','下载 Wasm 源码（.hex）');
+  updatePlay();
+}
+for(const button of all('[data-lang]'))button.onclick=()=>{
+  zh=button.dataset.lang==='zh';
+  try{localStorage.setItem(prefs,button.dataset.lang)}catch{}
+  if(location.hash)history.replaceState(null,'','#'+button.dataset.lang);
+  localize();
+};
+localize();
+
+// Unchanged bytes packed from regrow.hex by Zerolang.
+const payload='AGFzbQEAAAABBgFgAX8BfwMDAgAABQQBASIiBxECBHN0ZXAAAQZtZW1vcnkCAAq5BQJRACAAQf///wBxIQAgACoCDCAAKgJMlyAAKgKMAZcgACoCjFCXIAAqAsxQlyAAKgKMUZcgACoCjKABlyAAKgLMoAGXIAAqAoyhAZdDzczMPV4L5AQCA38DewJAA0AgAUGAoDhPDQEgACAAQQ10cyEAIAAgAEERdnMhACAAIABBBXRzIQAgARAABEAgAUHA0MAAaiABQcDQAGpBwAD8CgAAIABBAEgEQEEAIQICQANAIAJBwABPDQEgASACaiEDIAIgA/0ABMBQ/QsEgMOFASAD/QAEgKEBIAP9AAQA/eUBIQQgA/0ABIABIAP9AASAoAH95QEhBSACIAQgBf3kASAD/QAEgFEgA/0ABIBQ/eUBIgb95AEgBv3kAf0LBMDDhQEgAiAEIAX95QEgA/0ABMCgASAD/QAEQP3lASIG/eQBIAb95AH9CwSAxIUBIAJBEGohAgwACwtBACECAkADQCACQYADTw0BIAL9AASAwIUBIQRBACEDAkADQCADQcABTw0BIAQgA/0JAoDDhQEgAkEwbCADQQJ0av0ABICAhAH95gH95AEhBCADQQRqIQMMAAsLIAIgBEMAAAAA/RP96QH9CwSAxYUBIAJBEGohAgwACwtBACECAkADQCACQcAATw0BIAEgAmr9AATAUCEEQQAhAwJAA0AgA0GAA08NASAEIAP9CQKAxYUBIAJB4ABsIANBAnRq/QAEgJCFAf3mAf3kASEEIANBBGohAwwACwsgASACaiAE/QsEwNBAIAJBEGohAgwACwsLBSABQcDQwABqQQBBwAD8CwALIAFBwABqIQEMAAsLQQAhAQJAA0AgAUGAoDhPDQEgAUGAgMAAahAABEAgAUHA0ABqIAFBwNDAAGpBwAD8CgAABSABQcDQAGpBAEHAAPwLAAsgAUHAAGohAQwACwsgAAs=';
+// What training found: 6,240 weights, one signed byte each, and the scale of each group.
+const learned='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';
+const scales=[0.00446983334,0.000685900974,0.00182116136,0.00415983936];
+const raw=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const {memory,step}=(await WebAssembly.instantiate(raw(payload))).instance.exports;
+const COLS=160,ROWS=92,CELL=16,HIDDEN=96,pond=new Float32Array(memory.buffer,0,COLS*ROWS*CELL);
+{
+  const w=new Int8Array(raw(learned).buffer),first=new Float32Array(memory.buffer,0x210000,HIDDEN*48),second=new Float32Array(memory.buffer,0x214800,CELL*HIDDEN),bias=new Float32Array(memory.buffer,0x216000,HIDDEN);
+  let k=0;
+  for(let h=0;h<HIDDEN;h++)for(let i=0;i<16;i++)first[(h>>2)*192+i*4+(h&3)]=w[k++]*scales[0];
+  for(let h=0;h<HIDDEN;h++)for(let i=16;i<48;i++)first[(h>>2)*192+i*4+(h&3)]=w[k++]*scales[1];
+  for(let h=0;h<HIDDEN;h++)bias[h]=w[k++]*scales[2];
+  for(let o=0;o<CELL;o++)for(let h=0;h<HIDDEN;h++)second[(o>>2)*HIDDEN*4+h*4+(o&3)]=w[k++]*scales[3];
+}
+
+const gl=stage.getContext('webgl2',{alpha:false,antialias:false});
+if(!gl){note.textContent=tr('Open this page in a browser with WebGL 2.','请用支持 WebGL 2 的浏览器打开。');throw Error('WebGL 2 required')}
+const program=gl.createProgram();
+for(const[type,source]of[[gl.VERTEX_SHADER,`#version 300 es
+void main(){gl_Position=vec4(vec2((gl_VertexID<<1)&2,gl_VertexID&2)*2.-1.,0,1);}`],[gl.FRAGMENT_SHADER,`#version 300 es
+precision highp float;
+uniform sampler2D cells;uniform vec4 frame;uniform float px,time;out vec4 o;
+vec2 h2(vec2 p){vec3 q=fract(vec3(p.xyx)*vec3(.1031,.1030,.0973));q+=dot(q,q.yzx+33.33);return fract((q.xx+q.yz)*q.zy);}
+float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h2(i).x,h2(i+vec2(1,0)).x,f.x),mix(h2(i+vec2(0,1)).x,h2(i+1.).x,f.x),f.y);}
+vec4 cell(vec2 i){return i.x<0.||i.y<0.||i.x>=160.||i.y>=92.?vec4(0):texelFetch(cells,ivec2(i),0);}
+vec4 smoothed(vec2 p){p-=.5;vec2 i=floor(p),f=p-i;f=f*f*(3.-2.*f);return mix(mix(cell(i),cell(i+vec2(1,0)),f.x),mix(cell(i+vec2(0,1)),cell(i+1.),f.x),f.y);}
+void main(){
+  vec2 p=vec2(gl_FragCoord.x,-gl_FragCoord.y)*frame.z+frame.xy;
+  // still green water over silt
+  float silt=n(p*.045+7.)*.6+n(p*.16)*.28+n(p*.9)*.12;
+  vec3 water=mix(vec3(.588,.675,.537),vec3(.706,.776,.643),silt);
+  float ripple=n(p*.11+vec2(time*.05,time*.03))+n(p*.13-vec2(time*.04,-time*.05));
+  water+=.017*smoothstep(.22,.0,abs(ripple-1.))-.004;
+  float shade=0.;for(int k=0;k<6;k++){float a=float(k)*1.047;shade+=smoothed(p-vec2(1.7,2.7)+1.5*vec2(cos(a),sin(a))).a;}
+  water*=1.-.30*smoothstep(.0,6.,shade);
+  // each cell is drawn as a cell: the nearest of a jittered set of centres
+  vec2 c=floor(p);float d1=9.,d2=9.;vec2 who=c,at=c;
+  for(int y=-1;y<2;y++)for(int x=-1;x<2;x++){vec2 i=c+vec2(x,y),q=i+.5+(h2(i+3.)-.5)*.62;float d=distance(p,q);if(d<d1){d2=d1;d1=d;who=i;at=q;}else if(d<d2)d2=d;}
+  vec4 me=cell(who),soft=smoothed(p);
+  float alive=smoothstep(.1,.45,me.a);
+  vec3 col=clamp(mix(me.rgb/max(me.a,.12),soft.rgb/max(soft.a,.12),.42),0.,1.);
+  float wall=smoothstep(0.,max(.17,frame.z*1.6),d2-d1);
+  col*=mix(.86,1.,wall);
+  col*=1.-.07*smoothstep(.26,.14,d1)*(1.-frame.z*2.);
+  // wet skin: light from the upper left
+  float e=1.6;vec2 g=vec2(smoothed(p+vec2(e,0)).a-smoothed(p-vec2(e,0)).a,smoothed(p+vec2(0,e)).a-smoothed(p-vec2(0,e)).a);
+  float lit=dot(g,normalize(vec2(1,1.35)));
+  col+=.13*lit*vec3(1.,.97,.93);
+  o=vec4(mix(water,col,alive),1);
+}`]]){
+  const s=gl.createShader(type);gl.shaderSource(s,source);gl.compileShader(s);
+  if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));gl.attachShader(program,s);
+}
+gl.linkProgram(program);gl.useProgram(program);
+const at=n=>gl.getUniformLocation(program,n),uniforms={frame:at('frame'),px:at('px'),time:at('time')};
+gl.bindVertexArray(gl.createVertexArray());gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());
+for(const[k,v]of[[gl.TEXTURE_MIN_FILTER,gl.NEAREST],[gl.TEXTURE_MAG_FILTER,gl.NEAREST],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,k,v);
+gl.texStorage2D(gl.TEXTURE_2D,1,gl.RGBA8,COLS,ROWS);
+const skin=new Uint8ClampedArray(COLS*ROWS*4),skinBytes=new Uint8Array(skin.buffer);
+// One cell covers `size` css pixels. On a wide window the pond fills it; on a phone the view stays on the middle.
+let size,left,up,dpr;
+function resize(){
+  dpr=Math.min(devicePixelRatio||1,2);stage.width=innerWidth*dpr;stage.height=innerHeight*dpr;gl.viewport(0,0,stage.width,stage.height);
+  size=innerWidth>760?Math.max(innerWidth/COLS,innerHeight/ROWS):Math.max(innerWidth/66,innerHeight/ROWS*.5);
+  left=home[0]-innerWidth/2/size-(innerWidth>760?6:0);up=home[1]-innerHeight*(innerWidth>760?.46:.40)/size;
+  if(innerWidth>760){left=Math.max(0,Math.min(COLS-innerWidth/size,left));up=Math.max(0,Math.min(ROWS-innerHeight/size,up))}
+  paint();
+}
+const home=[86,46];
+function paint(){
+  for(let i=0,k=0;k<skin.length;i+=CELL,k+=4){skin[k]=pond[i]*255;skin[k+1]=pond[i+1]*255;skin[k+2]=pond[i+2]*255;skin[k+3]=pond[i+3]*255}
+  gl.texSubImage2D(gl.TEXTURE_2D,0,0,0,COLS,ROWS,gl.RGBA,gl.UNSIGNED_BYTE,skinBytes);
+  const s=1/size/dpr;
+  gl.uniform4f(uniforms.frame,left,up+stage.height*s,s,0);gl.uniform1f(uniforms.time,clock);
+  gl.drawArrays(gl.TRIANGLES,0,3);
+}
+
+let seed=(Math.random()*2**31)|1,clock=0,age=0;
+const screen=(x,y)=>[(x-left)*size,(y-up)*size],water=(px,py)=>[px/size+left,py/size+up];
+const opacity=(x,y)=>x<0||y<0||x>=COLS||y>=ROWS?0:pond[((y|0)*COLS+(x|0))*CELL+3];
+function plant(x,y){
+  // keep the whole animal inside the pond; it grows about 32 cells to each side
+  x=Math.round(Math.min(COLS-35,Math.max(35,x)));y=Math.round(Math.min(ROWS-29,Math.max(31,y)));
+  const i=(y*COLS+x)*CELL;for(let k=3;k<CELL;k++)pond[i+k]=1;
+  const egg=document.createElementNS('http://www.w3.org/2000/svg','circle'),[cx,cy]=screen(x+.5,y+.5);
+  egg.setAttribute('cx',cx);egg.setAttribute('cy',cy);egg.setAttribute('r',4.2*size);egg.onanimationend=()=>egg.remove();$('#hand g').append(egg);
+}
+function cut(x0,y0,x1,y1,r){
+  const dx=x1-x0,dy=y1-y0,l=dx*dx+dy*dy||1;
+  for(let y=Math.max(0,Math.floor(Math.min(y0,y1)-r));y<=Math.min(ROWS-1,Math.max(y0,y1)+r);y++)
+    for(let x=Math.max(0,Math.floor(Math.min(x0,x1)-r));x<=Math.min(COLS-1,Math.max(x0,x1)+r);x++){
+      const t=Math.max(0,Math.min(1,((x+.5-x0)*dx+(y+.5-y0)*dy)/l)),u=x+.5-x0-dx*t,v=y+.5-y0-dy*t;
+      if(u*u+v*v<r*r)pond.fill(0,(y*COLS+x)*CELL,(y*COLS+x+1)*CELL);
+    }
+}
+const blade=$('#hand path');let fade;
+function drawBlade(points){
+  clearTimeout(fade);blade.style.opacity=1;blade.setAttribute('d','M'+points.map(p=>p.join(' ')).join('L'));
+  fade=setTimeout(()=>blade.style.opacity=0,120);
+}
+// Until somebody joins in, the page shows what can happen: grow, lose a piece, heal.
+const egg=[86,48];
+const show=[[0,()=>{pond.fill(0);plant(...egg)}],[6,[[12,23],[25,-11]],9.5],[10.6,[[-31,3],[-1,-32]],9],[15.6,[[-13,27],[19,-15]],5],[21.5,()=>{}]];
+let scene=0,begun=0,alone=true,stroke=null;
+function perform(){
+  const t=clock-begun;
+  if(stroke){
+    const u=Math.min(1,(t-stroke.t)/.34),p=[0,1].map(k=>stroke.a[k]+(stroke.b[k]-stroke.a[k])*u);
+    cut(...stroke.p,...p,stroke.r);stroke.p=p;drawBlade([screen(...stroke.a),screen(...p)]);if(u===1)stroke=null;
+  }
+  if(scene<show.length&&t>=show[scene][0]){
+    const[,what,r]=show[scene++];
+    if(typeof what==='function')what();else{const[a,b]=what.map(q=>[q[0]+egg[0],q[1]+egg[1]]);stroke={a,b,p:a,r,t}}
+    if(scene===show.length){scene=0;begun=clock}
+  }
+}
+let last=0,owed=0,frame;
+function tick(now){
+  const dt=Math.min(.05,(now-last)/1000);last=now;clock+=dt;
+  if(alone)perform();
+  owed+=dt*38;for(let k=0;owed>=1&&k<3;k++,owed--){seed=step(seed);age++}
+  owed=Math.min(owed,1);paint();
+  if(playing)frame=requestAnimationFrame(tick);
+}
+function run(){cancelAnimationFrame(frame);last=performance.now();frame=requestAnimationFrame(tick)}
+play.onclick=()=>{playing=!playing;if(playing)run();else cancelAnimationFrame(frame);updatePlay()};
+$('#again').onclick=()=>{alone=true;scene=0;begun=clock;stroke=null;if(!playing)play.click()};
+
+let hand=null;
+stage.onpointerdown=e=>{
+  if(!e.isPrimary)return;stage.setPointerCapture(e.pointerId);
+  hand={start:[e.clientX,e.clientY],trail:[[e.clientX,e.clientY]],moved:false};
+};
+stage.onpointermove=e=>{
+  if(!hand)return;
+  for(const q of e.getCoalescedEvents?.().length?e.getCoalescedEvents():[e]){
+    const p=[q.clientX,q.clientY],from=hand.trail.at(-1);
+    if(!hand.moved&&Math.hypot(p[0]-hand.start[0],p[1]-hand.start[1])<6)continue;
+    hand.moved=true;alone=false;cut(...water(...from),...water(...p),Math.max(3.4,20/size));hand.trail.push(p);if(hand.trail.length>26)hand.trail.shift();
+  }
+  if(hand.moved){drawBlade(hand.trail);if(!playing)paint()}
+};
+stage.onpointerup=()=>{
+  if(!hand)return;
+  if(!hand.moved){
+    alone=false;const[x,y]=water(...hand.start);let near=0;for(let a=-3;a<=3;a++)for(let b=-3;b<=3;b++)near=Math.max(near,opacity(x+a,y+b));
+    if(near>.1)cut(x,y,x,y,5);else plant(x,y);
+    if(!playing)play.click();
+  }
+  hand=null;
+};
+stage.onpointercancel=()=>hand=null;
+resize();addEventListener('resize',resize);
+if(playing)run();else{plant(...egg);for(let i=0;i<260;i++)seed=step(seed);paint()}
+</script>
+</body>
+</html>

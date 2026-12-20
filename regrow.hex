@@ -1,0 +1,101 @@
+; One time step of a pond in which every cell runs the same small neural network.
+; A cell holds 16 f32: colour, opacity (above 0.1 counts as alive) and 12 signals of its own.
+; It sees itself and its eight neighbours, nothing further. No cell knows the whole shape.
+; 0x000000 pond, 160 x 92 cells        0x210000 48 -> 96 weights    0x216180 what the cell sees
+; 0x100000 pond, one step later        0x214800 96 -> 16 weights    0x216280 hidden layer
+; 0x216000 biases
+0000: 00 61 73 6d 01 00 00 00
+0008: 01 06 01 60 01 7f 01 7f                         ; (i32) -> (i32)
+0010: 03 03 02 00 00
+0015: 05 04 01 01 22 22                               ; 34 pages, fixed
+001b: 07 11 02
+001e: 04 73 74 65 70 00 01                            ; step(random state) -> next random state
+0025: 06 6d 65 6d 6f 72 79 02 00                      ; memory
+002e: 0a b9 05 02
+; is anything alive in the 3 x 3 block whose corner is here?
+0032: 51
+0033: 00
+0034: 20 00 41 ff ff ff 00 71 21 00
+003e: 20 00 2a 02 0c
+0043: 20 00 2a 02 4c 97
+0049: 20 00 2a 02 8c 01 97
+0050: 20 00 2a 02 8c 50 97
+0057: 20 00 2a 02 cc 50 97
+005e: 20 00 2a 02 8c 51 97
+0065: 20 00 2a 02 8c a0 01 97
+006d: 20 00 2a 02 cc a0 01 97
+0075: 20 00 2a 02 8c a1 01 97
+007d: 43 cd cc cc 3d 5e 0b
+; step
+0084: e4 04
+0086: 02 03 7f 03 7b                                  ; corner, two indices; three vectors
+008b: 02 40 03 40
+008f: 20 01 41 80 a0 38 4f 0d 01
+0098: 20 00 20 00 41 0d 74 73 21 00                   ; xorshift32
+00a2: 20 00 20 00 41 11 76 73 21 00
+00ac: 20 00 20 00 41 05 74 73 21 00
+00b6: 20 01 10 00 04 40
+00bc: 20 01 41 c0 d0 c0 00 6a 20 01 41 c0 d0 00 6a 41 c0 00 fc 0a 00 00
+00d2: 20 00 41 00 48 04 40                            ; half the cells rest each step
+00d9: 41 00 21 02
+00dd: 02 40 03 40
+00e1: 20 02 41 c0 00 4f 0d 01
+00e9: 20 01 20 02 6a 21 03
+00f0: 20 02 20 03 fd 00 04 c0 50 fd 0b 04 80 c3 85 01 ; itself
+0100: 20 03 fd 00 04 80 a1 01 20 03 fd 00 04 00 fd e5 01 21 04
+0113: 20 03 fd 00 04 80 01 20 03 fd 00 04 80 a0 01 fd e5 01 21 05
+0127: 20 02 20 04 20 05 fd e4 01                      ; change from left to right
+0130: 20 03 fd 00 04 80 51 20 03 fd 00 04 80 50 fd e5 01 22 06
+0143: fd e4 01 20 06 fd e4 01 fd 0b 04 c0 c3 85 01
+0152: 20 02 20 04 20 05 fd e5 01                      ; change from top to bottom
+015b: 20 03 fd 00 04 c0 a0 01 20 03 fd 00 04 40 fd e5 01 22 06
+016e: fd e4 01 20 06 fd e4 01 fd 0b 04 80 c4 85 01
+017d: 20 02 41 10 6a 21 02
+0184: 0c 00 0b 0b
+0188: 41 00 21 02                                     ; 48 inputs to 96 hidden, four at a time
+018c: 02 40 03 40
+0190: 20 02 41 80 03 4f 0d 01
+0198: 20 02 fd 00 04 80 c0 85 01 21 04
+01a3: 41 00 21 03
+01a7: 02 40 03 40
+01ab: 20 03 41 c0 01 4f 0d 01
+01b3: 20 04 20 03 fd 09 02 80 c3 85 01
+01be: 20 02 41 30 6c 20 03 41 02 74 6a fd 00 04 80 80 84 01
+01d0: fd e6 01 fd e4 01 21 04
+01d8: 20 03 41 04 6a 21 03
+01df: 0c 00 0b 0b
+01e3: 20 02 20 04 43 00 00 00 00 fd 13 fd e9 01 fd 0b 04 80 c5 85 01
+01f8: 20 02 41 10 6a 21 02
+01ff: 0c 00 0b 0b
+0203: 41 00 21 02                                     ; 96 hidden to 16 changes
+0207: 02 40 03 40
+020b: 20 02 41 c0 00 4f 0d 01
+0213: 20 01 20 02 6a fd 00 04 c0 50 21 04
+021f: 41 00 21 03
+0223: 02 40 03 40
+0227: 20 03 41 80 03 4f 0d 01
+022f: 20 04 20 03 fd 09 02 80 c5 85 01
+023a: 20 02 41 e0 00 6c 20 03 41 02 74 6a fd 00 04 80 90 85 01
+024d: fd e6 01 fd e4 01 21 04
+0255: 20 03 41 04 6a 21 03
+025c: 0c 00 0b 0b
+0260: 20 01 20 02 6a 20 04 fd 0b 04 c0 d0 40
+026d: 20 02 41 10 6a 21 02
+0274: 0c 00 0b 0b
+0278: 0b
+0279: 05
+027a: 20 01 41 c0 d0 c0 00 6a 41 00 41 c0 00 fc 0b 00
+028a: 0b
+028b: 20 01 41 c0 00 6a 21 01
+0293: 0c 00 0b 0b
+0297: 41 00 21 01                                     ; keep what still has a living neighbour
+029b: 02 40 03 40
+029f: 20 01 41 80 a0 38 4f 0d 01
+02a8: 20 01 41 80 80 c0 00 6a 10 00 04 40
+02b4: 20 01 41 c0 d0 00 6a 20 01 41 c0 d0 c0 00 6a 41 c0 00 fc 0a 00 00
+02ca: 05
+02cb: 20 01 41 c0 d0 00 6a 41 00 41 c0 00 fc 0b 00
+02da: 0b
+02db: 20 01 41 c0 00 6a 21 01
+02e3: 0c 00 0b 0b
+02e7: 20 00 0b

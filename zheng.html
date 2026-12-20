@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#2c1c15">
+<title>Zheng — Zerolang Demos</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--ink:#f6ead6;--soft:#c9ae92;--rule:#c9ae9244;--serif:Georgia,"Times New Roman","Songti SC","Noto Serif CJK SC",SimSun,serif}
+html,body{height:100%}
+body{margin:0;background:#2c1c15;color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden}
+button,a{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0;border-radius:0}
+button{min-height:42px;touch-action:manipulation}
+a{display:inline-flex;align-items:center;text-decoration:none}
+:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+svg{display:block;flex-shrink:0}
+canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none}
+header,footer{position:fixed;inset-inline:0;width:min(92%,1640px);margin-inline:auto;display:flex;align-items:center;pointer-events:none}
+header>*,footer button,footer a{pointer-events:auto}
+header{top:0;justify-content:space-between;min-height:clamp(62px,9vh,92px);gap:24px}
+.brand{display:flex;align-items:center;gap:9px;font-size:17px;font-weight:600;line-height:1;letter-spacing:-.035em}
+.brand span{font-weight:400;color:var(--soft);letter-spacing:-.015em}
+nav{display:flex;align-self:stretch;gap:clamp(14px,1.9vw,32px);margin-left:auto}
+nav a{font-size:14px;color:var(--soft)}
+nav a:hover{color:var(--ink)}
+nav a[aria-current]{color:var(--ink);font-weight:600}
+.language{display:flex;flex:none;white-space:nowrap;align-items:center;gap:13px;color:var(--soft);font-size:13px;line-height:1.25}
+.language::before{content:"";height:15px;width:1px;background:var(--rule);margin-right:clamp(2px,.8vw,14px)}
+.language button[aria-pressed=true]{color:var(--ink);font-weight:600}
+footer{bottom:clamp(18px,3.6vh,36px);align-items:flex-end;justify-content:space-between;gap:40px}
+h1{font:400 clamp(46px,4.6vw,78px)/1 var(--serif);letter-spacing:-.05em;margin:0 0 12px -.045em}
+:lang(zh-CN) h1{font-family:"STKaiti",KaiTi,"Songti SC",SimSun,serif;letter-spacing:.07em;font-size:clamp(44px,4.5vw,72px)}
+p{margin:0;font-size:clamp(15px,1.1vw,18px);line-height:1.6;max-width:62ch;text-wrap:pretty}
+:lang(zh-CN) p{line-height:1.8;max-width:30em}
+.tools{display:flex;align-items:center;gap:clamp(16px,1.8vw,30px);font-size:14px;white-space:nowrap}
+#sound{display:inline-flex;align-items:center;gap:10px;padding:0 20px;height:44px;background:var(--ink);color:#2c1c15;border-radius:3px;font-weight:600}
+#sound:hover{background:#fff}
+#sound[aria-pressed=true]{background:none;color:var(--ink);padding:0;font-weight:400}
+#sound[aria-pressed=true] .off,#sound[aria-pressed=false] .on{display:none}
+#play{display:grid;place-items:center;width:42px;border:1px solid var(--ink);border-radius:50%}
+#play[aria-pressed=true] .play,#play[aria-pressed=false] .pause{display:none}
+.source{gap:9px;min-height:42px}
+.source:hover{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:1000px){.brand div{display:none}}
+@media(max-width:760px){
+  header{min-height:56px;gap:14px}
+  nav{min-width:0;overflow-x:auto;scrollbar-width:none;gap:18px;mask-image:linear-gradient(90deg,#000 86%,#0000)}
+  nav::after{content:"";flex:0 0 9%}
+  nav a{flex:none;font-size:13px}
+  .language{font-size:13px;gap:9px}
+  footer{flex-direction:column;align-items:stretch;gap:14px;bottom:18px}
+  h1,:lang(zh-CN) h1{font-size:46px;margin-bottom:8px}
+  p{font-size:14px}
+  .tools{justify-content:space-between;gap:10px;font-size:13px}
+}
+</style>
+</head>
+<body>
+<canvas role="img"></canvas>
+<header>
+  <a class="brand" href="https://github.com/vercel-labs/zerolang">
+    <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2 8c7 0 8-7 15-4s6 7 6 7M3 15c6 0 8-9 14-6s5 8 5 8M5 21c5 0 7-9 12-7s2 8 2 8"/></svg>
+    <div><span data-zh="基于">made with</span> zerolang</div>
+  </a>
+  <nav aria-label="Experiments">
+    <a href="index.html" data-zh="星系">Galaxies</a>
+    <a href="regrow.html" data-zh="再生">Axolotl</a>
+    <a href="zheng.html" aria-current="page" data-zh="古筝">Strings</a>
+    <a href="tide.html" data-zh="水波">Waves</a>
+    <a href="faces.html" data-zh="雕塑">Sculpture</a>
+    <a href="resonance.html" data-zh="沙粒">Sand</a>
+  </nav>
+  <div class="language" role="group" aria-label="Language">
+    <button type="button" lang="en" aria-label="English" data-lang="en">EN</button>
+    <button type="button" lang="zh-CN" aria-label="中文" data-lang="zh">中文</button>
+  </div>
+</header>
+<footer>
+  <div>
+    <h1 data-zh="古筝">Zheng</h1>
+    <p data-zh="没有一段录音。21 根弦一步步算出来，你看见的振动和听见的声音来自同一组数字。划过琴弦来弹，按住琴码左边可以把音压弯。">No recordings. 21 strings are worked out 48,000 times a second, and what you see comes from the same numbers as what you hear. Drag across to play. Press left of the bridges to bend a note.</p>
+  </div>
+  <div class="tools">
+    <button type="button" id="sound" aria-pressed="false"><svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7h3l5-4v14l-5-4H2Z"/><path class="off" d="m14 8 4 4m0-4-4 4"/><path class="on" d="M13 7q3 3 0 6m3-9q5 6 0 12"/></svg><span></span></button>
+    <button type="button" id="play" aria-pressed="true"><svg class="play" width="18" height="18" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M6 3.4 17 10 6 16.6Z"/></svg><svg class="pause" width="18" height="18" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5 4h3v12H5zm7 0h3v12h-3z"/></svg></button>
+    <a class="source" href="zheng.hex" download><span data-zh="420 字节核心">420-byte core</span><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 1v9m-4-4 4 4 4-4M2 11v3h12v-3"/></svg></a>
+  </div>
+</footer>
+<script type="module">
+const $=s=>document.querySelector(s),all=s=>document.querySelectorAll(s);
+const prefs='zerolang-demos-language';
+let language=location.hash.slice(1);
+if(!['en','zh'].includes(language)){try{language=localStorage.getItem(prefs)}catch{}}
+let zh=language==='zh';
+const tr=(en,cn)=>zh?cn:en;
+const play=$('#play'),stage=$('canvas'),sound=$('#sound');
+let playing=!matchMedia('(prefers-reduced-motion: reduce)').matches,audible=false;
+function updateButtons(){
+  play.setAttribute('aria-pressed',playing);
+  play.title=playing?tr('Pause the tune','暂停乐曲'):tr('Play the tune','播放乐曲');play.setAttribute('aria-label',play.title);
+  sound.setAttribute('aria-pressed',audible);
+  sound.querySelector('span').textContent=audible?tr('Sound on','声音开'):tr('Turn on sound','打开声音');
+}
+function localize(){
+  const lang=tr('en','zh');
+  document.documentElement.lang=tr('en','zh-CN');
+  document.title=tr('Zheng — Zerolang Demos','古筝 — Zerolang 实验');
+  for(const item of all('[data-zh]')){item.dataset.en??=item.textContent;item.textContent=tr(item.dataset.en,item.dataset.zh)}
+  for(const button of all('[data-lang]'))button.setAttribute('aria-pressed',button.dataset.lang===lang);
+  for(const link of all('nav a'))link.hash=lang;
+  stage.setAttribute('aria-label',tr('The soundboard of a zheng with 21 strings. Drag across the strings to play.','古筝的琴面和二十一根弦，划过琴弦来弹奏。'));
+  $('.source').title=tr('Download the Wasm source (.hex)','下载 Wasm 源码（.hex）');
+  updateButtons();
+}
+for(const button of all('[data-lang]'))button.onclick=()=>{
+  zh=button.dataset.lang==='zh';
+  try{localStorage.setItem(prefs,button.dataset.lang)}catch{}
+  if(location.hash)history.replaceState(null,'','#'+button.dataset.lang);
+  localize();
+};
+localize();
+
+// Unchanged bytes packed from zheng.hex by Zerolang.
+const payload='AGFzbQEAAAABDAJgBH9/fX0AYAF/AAMDAgABBQQBAQUFBg4CfwFBAAt9AUMAAAAACwcZAwVwbHVjawAABHBsYXkAAQZtZW1vcnkCAArVAgJlAgJ/AX0gAEEfcUEGdCEAAkADQCAEQYAgTw0BIAQgACgCoBBPDQEgAEEHdCMAIARrQfwfcWoiBSAFKgKAgAQgAiADIAQgAUkbkiIGOAKAgAQgBSAGOAKAoAQgBEEEaiEEDAALCwvsAQMEfwJ9AnsCQANAIAFBgAFPDQEgASAATw0BIwBBBGpB/B9xIgQkAEEAIQJDAAAAACEGQwAAAAD9EyEIAkADQCACQcAKTw0BIAJBB3QhAyADIAQgAigCoBBrQfwfcWr9AAKAgAQgAv0ABIAQ/eYBIQcgB/0fACAH/R8BkiAH/R8CkiAH/R8DkiMBQxe30TmUkyEFIAMgBGoiAyAFOAKAgAQgAyAFOAKAoAQgCCAF/RMgAv0ABJAQ/eYB/eQBIQggBiAFkiEGIAJBwABqIQIMAAsLIAYkASABQQR0IAj9CwQAIAFBAWohAQwACwsL';
+const bytes=Uint8Array.from(atob(payload),c=>c.charCodeAt(0)),module=await WebAssembly.compile(bytes);
+
+// The same core runs twice: here for the picture, and in the audio thread for the sound.
+const RATE=48000,STRINGS=21;
+const shared=`
+const RATE=48000,HOLD=${STRINGS};
+function rig(module){
+  const {memory,pluck,play}=new WebAssembly.Instance(module).exports;
+  const rows=new Float32Array(memory.buffer,0x800,HOLD*16),trips=new Int32Array(memory.buffer,0x800,HOLD*16),mix=new Float32Array(memory.buffer,0,512);
+  // D major pentatonic, from D6 nearest the player down to D2.
+  const semis=[0,2,4,7,9],pitch=[...Array(HOLD)].map((_,s)=>{const k=20-s;return 73.416*2**(Math.floor(k/5)+semis[k%5]/12)});
+  function tune(s,bend=0){
+    const f=pitch[s]*2**(bend/12),trip=RATE/f,whole=Math.floor(trip),a=trip-whole;
+    const ring=2.6+6*(146/pitch[s])**.45;                       // seconds for the note to fade
+    const dull=.048*(293/pitch[s])**.72-a*(1-a)/2;                // treble fades first
+    const g=10**(-3/(f*ring)),low=[dull,1-2*dull,dull],t=[0,0,0,0];
+    low.forEach((q,i)=>{t[i]+=q*(1-a);t[i+1]+=q*a});
+    const r=s*16,side=s/20*.5+.25;
+    for(let i=0;i<4;i++)rows[r+i]=t[3-i]*g;
+    rows[r+4]=Math.cos(side*1.5708);rows[r+5]=Math.sin(side*1.5708);
+    trips[r+8]=(whole+2)*4;
+    return trip;
+  }
+  function strike(s,where,force){
+    const trip=RATE/pitch[s],cut=Math.max(3,Math.round(where*trip)),p=cut/trip;
+    pluck(s,cut*4,force*(1-p),-force*p);
+  }
+  for(let s=0;s<HOLD;s++)tune(s);
+  return{memory,play,mix,tune,strike,pitch};
+}`;
+const {memory,play:advance,tune,strike,pitch}=new Function(shared+'return rig')()(module);
+let audio,voice,volume;
+async function wake(){
+  if(!audio){
+    audio=new AudioContext({sampleRate:RATE,latencyHint:'interactive'});
+    const code=shared+`
+registerProcessor('zheng',class extends AudioWorkletProcessor{
+  constructor(o){super();this.z=rig(o.processorOptions.module);this.q=[];this.still=0;
+    this.port.onmessage=e=>{this.still=0;if(e.data.length)this.q.push(e.data),this.q.sort((a,b)=>a[0]-b[0]);else this.q=[]}}
+  process(_,[out]){
+    while(this.q.length&&this.q[0][0]<=currentTime){const[,kind,...a]=this.q.shift();this.z[kind](...a)}
+    if(this.still>400)return true;
+    this.z.play(128);const[l,r]=out;let peak=0;
+    for(let i=0;i<128;i++){l[i]=this.z.mix[i*4];r[i]=this.z.mix[i*4+1];peak=Math.max(peak,Math.abs(l[i]+r[i]))}
+    this.still=peak<1e-5?this.still+1:0;
+    return true;
+  }
+})`;
+    await audio.audioWorklet.addModule('data:text/javascript,'+encodeURIComponent(code));
+    voice=new AudioWorkletNode(audio,'zheng',{numberOfInputs:0,outputChannelCount:[2],processorOptions:{module}});
+    // The wooden box: a few broad resonances and a softer top, then a small room.
+    let node=voice;
+    for(const[type,f,q,gain]of[['highpass',70,.6,0],['peaking',205,1.1,5],['peaking',430,1.3,3.5],['peaking',1150,.9,-2.5],['peaking',2600,.8,2.5],['highshelf',5200,.7,-9]]){
+      const n=audio.createBiquadFilter();n.type=type;n.frequency.value=f;n.Q.value=q;n.gain.value=gain;node.connect(n);node=n;
+    }
+    const room=audio.createConvolver(),wet=audio.createGain(),length=RATE*1.9,ir=audio.createBuffer(2,length,RATE);
+    for(let c=0;c<2;c++){const d=ir.getChannelData(c);let y=0;for(let i=0;i<length;i++){const t=i/RATE,k=.5*Math.exp(-t*2.2)+.04;y+=k*(Math.random()*2-1-y);d[i]=i<500?0:y*Math.exp(-t*3.4)}}
+    room.buffer=ir;wet.gain.value=.34;
+    volume=audio.createGain();volume.gain.value=0;
+    const tame=audio.createDynamicsCompressor();tame.threshold.value=-14;tame.ratio.value=3;tame.attack.value=.004;tame.release.value=.2;
+    node.connect(volume);node.connect(room).connect(wet).connect(volume);volume.connect(tame).connect(audio.destination);
+  }
+  await audio.resume();
+}
+async function setSound(on){
+  audible=on;updateButtons();
+  if(on)await wake();
+  if(volume)volume.gain.setTargetAtTime(on?1:0,audio.currentTime,.02);
+}
+sound.onclick=()=>setSound(!audible);
+const send=(...m)=>{if(voice&&audible)voice.port.postMessage(m)};
+
+// Jasmine Flower, a folk song from Jiangsu, in D. Numbers are steps of the pentatonic scale above D2.
+const n=d=>20-d,tuneNotes=[];
+{
+  const lines=[
+    [[12,1],[12,.5],[13,.5],[14,.5],[15,.5],[15,.5],[14,.5]],[[13,1],[13,.5],[14,.5],[13,2]],
+    [[12,1],[12,.5],[13,.5],[14,.5],[15,.5],[15,.5],[14,.5]],[[13,1],[13,.5],[14,.5],[13,2]],
+    [[13,1],[13,1],[13,1],[12,.5],[13,.5]],[[14,1],[14,1],[13,2]],
+    [[12,1],[11,.5],[12,.5],[13,1],[12,.5],[11,.5]],[[10,1],[10,.5],[11,.5],[10,2]],
+    [[12,.5],[11,.5],[10,.5],[12,.5],[11,1.5],[12,.5]],[[13,1],[14,.5],[15,.5],[13,2]],
+    [[11,1],[12,.5],[13,.5],[11,.5],[12,.5],[10,.5],[9,.5]],[[8,2],[9,1],[10,1]],
+    [[11,1.5],[12,.5],[10,.5],[11,.5],[10,.5],[9,.5]],[[8,4]]];
+  const under=[[0,5,7],[3,5,8],[0,5,7],[3,5,8],[0,5,7],[4,7,8],[0,5,7],[0,5,7],[4,6,9],[3,5,8],[1,5,6],[3,5,7],[1,4,6],[3,5,8]];
+  const beat=.74;let t=.5;
+  for(let k=20;k>=3;k--)tuneNotes.push({t:t+(20-k)*.052,s:n(k),force:.1+.012*(20-k)});
+  t+=1.75;
+  for(let round=0;round<2;round++){
+    lines.forEach((bar,b)=>{
+      let q=0;
+      for(const[d,len]of bar){
+        const strong=q%2===0;
+        tuneNotes.push({t:t+q*beat,s:n(d),force:strong?.42:.33,shake:len>=1.5});
+        if(round&&strong&&d>=5)tuneNotes.push({t:t+q*beat+.012,s:n(d-5),force:.24});
+        q+=len;
+      }
+      const[root,fifth,top]=under[b];
+      [[0,root,.34],[.5,fifth,.15],[1,top,.15],[1.5,fifth,.13],[2,root+5>9?root:root+5,.2],[2.5,fifth,.13],[3,top,.14],[3.5,fifth,.12]].forEach(([q,d,force])=>{if(round||q%1===0)tuneNotes.push({t:t+q*beat+.006,s:n(d),force})});
+      t+=4*beat;
+    });
+    if(!round){for(let k=3;k<=18;k++)tuneNotes.push({t:t-1.9*beat+(k-3)*.058,s:n(k),force:.09+.008*k})}
+  }
+  for(let k=19;k>=0;k--)tuneNotes.push({t:t-2.4*beat+(19-k)*.07,s:n(k),force:.2});
+  tuneNotes.sort((a,b)=>a.t-b.t);tuneNotes.end=t+4.5;
+}
+
+// Picture.
+const c=stage.getContext('2d');let W,H,dpr,wood,top,bottom,right,gap;
+const lineY=s=>bottom-gap*(s+.8);                                  // the player sits at the bottom
+const bridgeX=s=>W*(.60-.43*(s/20)**.92);
+function resize(){
+  dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;stage.width=W*dpr;stage.height=H*dpr;
+  top=Math.max(58,Math.min(92,H*.09));
+  const foot=document.querySelector('footer').offsetHeight+Math.max(34,H*.07);
+  bottom=H-foot;gap=(bottom-top)/21.6;right=W*(W<760?.9:.87);
+  board();
+}
+function board(){
+  const w=Math.ceil(W),h=Math.ceil(bottom-top),img=new ImageData(w,h),d=img.data;
+  const hash=(x,y)=>{const q=Math.sin(x*127.1+y*311.7)*43758.5453;return q-Math.floor(q)};
+  const noise=(x,y)=>{const i=Math.floor(x),j=Math.floor(y),u=x-i,v=y-j,a=u*u*(3-2*u),b=v*v*(3-2*v);return(hash(i,j)*(1-a)+hash(i+1,j)*a)*(1-b)+(hash(i,j+1)*(1-a)+hash(i+1,j+1)*a)*b};
+  // Paulownia, scorched and brushed: growth rings cut lengthwise into long arches, the late wood burnt darkest.
+  const arch=new Float32Array(w);for(let x=0;x<w;x++)arch[x]=((x-w*.34)/w)**2*9+1.1*noise(x*.0021+3,1.5)+.22*noise(x*.0075,7.5);
+  for(let y=0,k=0;y<h;y++){
+    const v=y/h,edge=Math.min(v,1-v),lit=1.05-.34*Math.max(0,.2-edge)/.2,wander=.5*noise(y*.011,3.3);
+    for(let x=0;x<w;x++,k+=4){
+      const r=(v*15+arch[x]*2.3+wander+.10*noise(x*.011,y*.06))%1;
+      const late=r<.9?(r/.9)**5:1-(r-.9)*10;
+      const fibre=noise(x*.013,y*1.3)*.10+noise(x*.05+40,y*2.1)*.05+(noise(x*.028,y*.9+90)>.8?.05:0);
+      const m=lit*(1-.30*late-fibre)*(1.03-.2*Math.abs(x/w-.45));
+      d[k]=176*m+6;d[k+1]=(114+7*noise(x*.003,y*.01))*m+3;d[k+2]=62*m+3;d[k+3]=255;
+    }
+  }
+  const small=new OffscreenCanvas(w,h);small.getContext('2d').putImageData(img,0,0);
+  wood=new OffscreenCanvas(W*dpr,H*dpr);const g=wood.getContext('2d');g.scale(dpr,dpr);
+  g.fillStyle='#2c1c15';g.fillRect(0,0,W,H);
+  g.imageSmoothingQuality='high';g.drawImage(small,0,top,W,bottom-top);
+  // the rims, and the fixed bridge at the right
+  for(const[y,s]of[[top,1],[bottom,-1]]){const f=g.createLinearGradient(0,y,0,y+s*16);f.addColorStop(0,'#0007');f.addColorStop(1,'#0000');g.fillStyle=f;g.fillRect(0,Math.min(y,y+s*16),W,16)}
+  g.fillStyle='#1a0f0a';g.fillRect(0,top-3,W,3);g.fillRect(0,bottom,W,3);
+  g.save();g.shadowColor='#0009';g.shadowBlur=14*dpr;g.shadowOffsetX=-4*dpr;g.fillStyle='#3a2118';g.fillRect(right,top,W,bottom-top);g.restore();
+  g.fillStyle='#4d2d20';g.fillRect(right,top,11,bottom-top);g.fillStyle='#efe3c8';g.fillRect(right+1.5,top,3,bottom-top);
+  for(let s=0;s<STRINGS;s++){
+    const x=bridgeX(s),y=lineY(s),r=gap*.49,k=Math.max(.75,gap/25);
+    const body=q=>{g.beginPath();g.moveTo(x-4*q,y-r);g.quadraticCurveTo(x-12*q,y-r*.1,x-4.5*q,y+r);g.lineTo(x+4.5*q,y+r);g.quadraticCurveTo(x+12*q,y-r*.1,x+4*q,y-r);g.closePath();g.fill()};
+    g.save();g.shadowColor='#000a';g.shadowBlur=9*dpr;g.shadowOffsetX=7*k*dpr;g.shadowOffsetY=5*k*dpr;g.fillStyle='#2f180f';body(k);g.restore();
+    const f=g.createLinearGradient(x-8*k,0,x+8*k,0);f.addColorStop(0,'#86523a');f.addColorStop(.45,'#5c3222');f.addColorStop(1,'#331a11');g.fillStyle=f;body(k*.9);
+    g.fillStyle='#f3e9d2';g.beginPath();g.roundRect(x-2.2*k,y-5.5*k,4.4*k,11*k,1.6*k);g.fill();
+  }
+}
+// The core keeps slopes. Added up over one round trip they become the string's shape.
+const sum=new Float32Array(1100),POINTS=72,loops=[...Array(STRINGS)].map((_,s)=>new Float32Array(memory.buffer,0x10000+s*8192,2048));
+const trips=pitch.map(f=>RATE/f),bends=new Float32Array(STRINGS),goal=new Float32Array(STRINGS),quiet=new Float32Array(STRINGS);
+let written=0,slow=0;
+function shape(s){
+  const trip=trips[s],len=Math.floor(trip),loop=loops[s],head=(written&1023)+1024;
+  let mean=0;for(let i=0;i<len;i++)mean+=loop[head-len+1+i];mean/=len;
+  let q=0,low=1e9,up=-1e9;
+  for(let i=0;i<len;i++){q+=loop[head-len+1+i]-mean;sum[i]=q;low=Math.min(low,q);up=Math.max(up,q)}
+  quiet[s]=up-low;
+  return len;
+}
+const at=(len,p)=>{p=((p%len)+len)%len;const i=p|0,u=p-i;return sum[i]*(1-u)+sum[(i+1)%len]*u};
+function paint(){
+  c.setTransform(1,0,0,1,0,0);c.drawImage(wood,0,0);c.scale(dpr,dpr);c.lineCap='round';
+  const env=new Float32Array(POINTS+1),now=new Float32Array(POINTS+1);
+  for(let s=STRINGS-1;s>=0;s--){
+    const y=lineY(s),x=bridgeX(s),thick=(1.05+s*.055)*Math.max(.8,gap/24),len=shape(s),green=s%5===2;
+    const size=gap*16/trips[s]**.93,moving=quiet[s]*size>.02*gap;let grow=size;
+    const ink=green?'#7fbf86':'#fbf3df';
+    const press=bends[s]*gap*.16;
+    c.strokeStyle='#1c0f0844';c.lineWidth=thick*1.5;c.beginPath();c.moveTo(0,y+5);c.lineTo(x,y+3);c.lineTo(right,y+6);c.stroke();
+    c.strokeStyle=ink;c.lineWidth=thick;
+    c.beginPath();c.moveTo(0,y);if(press>.1){c.quadraticCurveTo(x*.55,y+press*2,x,y)}else c.lineTo(x,y);c.stroke();
+    if(moving){
+      // Every position within one cycle gives the blur; one slowly advancing position gives the sharp line.
+      env.fill(0);
+      for(let k=0;k<14;k++){const ph=k/14*len;for(let i=1;i<POINTS;i++){const u=i/POINTS*len/2;env[i]=Math.max(env[i],Math.abs(at(len,ph-u)-at(len,ph+u)))}}
+      // The shape is exact. Its height is eased so a fading note stays visible for as long as you can hear it.
+      const tall=Math.max(...env);grow=tall>0?gap*.82*size/(tall*size+gap*.2):0;
+      const start=len-1-((written-slow*trips[s])%trips[s]+trips[s])%trips[s];
+      for(let i=1;i<POINTS;i++){const u=i/POINTS*len/2;now[i]=at(len,start-u)-at(len,start+u)}
+      c.fillStyle=green?'#a9e6ae4d':'#fff3da4d';c.beginPath();c.moveTo(right,y);
+      for(let i=1;i<=POINTS;i++)c.lineTo(right+(x-right)*i/POINTS,y-env[i]*grow);
+      for(let i=POINTS;i>=0;i--)c.lineTo(right+(x-right)*i/POINTS,y+env[i]*grow);
+      c.fill();
+      c.beginPath();c.moveTo(right,y);for(let i=1;i<POINTS;i++)c.lineTo(right+(x-right)*i/POINTS,y+now[i]*grow);c.lineTo(x,y);c.stroke();
+    }else{c.beginPath();c.moveTo(x,y);c.lineTo(right,y);c.stroke()}
+    c.strokeStyle=green?'#5d8f63':'#cbb894';c.beginPath();c.moveTo(right+6,y);c.lineTo(W,y);c.stroke();
+  }
+}
+function hit(s,where,force){strike(s,where,force);send(audio?.currentTime??0,'strike',s,where,force)}
+let last=0,song=0,next=0,posted=0,left=0;const shakes=new Float32Array(STRINGS).fill(-9);let clock=0;
+function tick(t){
+  const dt=Math.min(.05,(t-last)/1000);last=t;clock+=dt;slow=(slow+dt*1.35)%1;
+  if(playing){
+    song+=dt;
+    if(song>tuneNotes.end){song=0;next=posted=0}
+    if(audible&&audio?.state==='running')for(posted=Math.max(posted,next);posted<tuneNotes.length&&tuneNotes[posted].t<song+.09;posted++){const q=tuneNotes[posted];send(audio.currentTime+Math.max(0,q.t-song),'strike',q.s,.13,q.force)}
+    for(;next<tuneNotes.length&&tuneNotes[next].t<=song;next++){const q=tuneNotes[next];strike(q.s,.13,q.force);if(q.shake)shakes[q.s]=clock}
+  }
+  for(let s=0;s<STRINGS;s++){
+    const since=clock-shakes[s],shake=since<1.7?.2*Math.sin(since*35)*Math.min(1,since*2.2)*Math.max(0,1-since/1.7):0;
+    const b=bends[s]+(goal[s]+Math.max(0,shake)-bends[s])*Math.min(1,dt*28);
+    if(Math.abs(b-bends[s])>1e-4){bends[s]=b;trips[s]=tune(s,b);send(0,'tune',s,b)}
+  }
+  left+=dt*RATE/128;for(;left>=1;left--){advance(128);written+=128}
+  paint();requestAnimationFrame(tick);
+}
+play.onclick=()=>{playing=!playing;posted=next;if(!playing&&voice)voice.port.postMessage([]);updateButtons()};
+
+// Hands: one may press on the left while another plucks on the right.
+const hands=new Map;
+function solo(){if(playing)play.click();if(!audible)setSound(true)}
+function stringsBetween(a,b){const out=[];for(let s=0;s<STRINGS;s++){const y=lineY(s);if((a-y)*(b-y)<=0&&a!==b)out.push(s)}return a<b?out.reverse():out}
+const nearest=y=>Math.max(0,Math.min(20,Math.round((bottom-y)/gap-.8)));
+function pressing(){
+  goal.fill(0);
+  for(const h of hands.values())if(h.press){const s0=nearest(h.y0);for(let s=s0-1;s<=s0+1;s++)if(s>=0&&s<STRINGS)goal[s]=Math.max(goal[s],(s===s0?1:.4)*Math.min(3,2+(h.y-h.y0)/gap*.5))}
+}
+stage.onpointerdown=e=>{
+  const x=e.clientX,y=e.clientY;if(y<top||y>bottom)return;
+  stage.setPointerCapture(e.pointerId);solo();
+  const s=nearest(y),press=x<bridgeX(s)-6;hands.set(e.pointerId,{x,y,y0:y,t:e.timeStamp,press});
+  if(press)pressing();else if(Math.abs(lineY(s)-y)<gap*.5)hit(s,where(x,s),.42);
+};
+const where=(x,s)=>Math.min(.5,Math.max(.04,(right-x)/(right-bridgeX(s))));
+stage.onpointermove=e=>{
+  const h=hands.get(e.pointerId);
+  if(!h){const s=nearest(e.clientY);stage.style.cursor=e.clientY<top||e.clientY>bottom?'default':e.clientX<bridgeX(s)-6?'ns-resize':'pointer';return}
+  if(h.press){h.y=e.clientY;pressing();return}
+  for(const p of e.getCoalescedEvents?.().length?e.getCoalescedEvents():[e]){
+    const dt=Math.max(1,p.timeStamp-h.t),v=Math.abs(p.clientY-h.y)/dt;
+    for(const s of stringsBetween(h.y,p.clientY))if(p.clientX>bridgeX(s))hit(s,where(p.clientX,s),Math.min(.5,.2+v*.13));
+    h.y=p.clientY;h.x=p.clientX;h.t=p.timeStamp;
+  }
+};
+stage.onpointerup=stage.onpointercancel=stage.onlostpointercapture=e=>{hands.delete(e.pointerId);pressing()};
+document.onvisibilitychange=()=>{if(audio)document.hidden?audio.suspend():audible&&audio.resume();last=performance.now()};
+resize();addEventListener('resize',resize);
+if(playing)requestAnimationFrame(t=>{last=t;tick(t)});else requestAnimationFrame(tick);
+</script>
+</body>
+</html>
