@@ -33,4 +33,4 @@ Change the pitch and watch 65,536 grains of sand trace the places where a vibrat
 
 ---
 
-Have another experiment? We'd love to try it. Send a pull request to [this fork's `demos` branch](https://github.com/narmi924/zerolang-demos/tree/demos) with a playable example and its hand-written `.hex` source.
+Have another experiment? We'd love to try it. Send a pull request to `main` with a playable example and its hand-written `.hex` source.

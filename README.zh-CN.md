@@ -33,4 +33,4 @@
 
 ---
 
-还有什么有趣的玩法？欢迎向[本仓库的 `demos` 分支](https://github.com/narmi924/zerolang-demos/tree/demos) 提交 PR，带上能直接试玩的作品和手写的 `.hex` 源码。
+还有什么有趣的玩法？欢迎向 `main` 分支提交 PR，带上能直接试玩的作品和手写的 `.hex` 源码。
