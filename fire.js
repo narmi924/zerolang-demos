@@ -145,8 +145,11 @@ const fract=v=>v-Math.floor(v);
 let foc,tiltC,tiltS,lift,shadow;
 function setup(w,h){
   const points=pose();
-  const portrait=Math.min(1,Math.max(.46,w/h/.84)),aside=(1-portrait)*place[0]*1.1;
-  foc=zoom*h*portrait;tiltC=Math.cos(pitch);tiltS=Math.sin(pitch);lift=-.015*h;
+  const portrait=Math.min(1,Math.max(.46,w/h/.84));
+  foc=zoom*h*portrait;
+  // Move over on narrow screens, so the whole stone stays in view.
+  const aside=Math.max(0,(1-portrait)*place[0]*1.1,1.9-3*w/foc);
+  tiltC=Math.cos(pitch);tiltS=Math.sin(pitch);lift=-.015*h;
   params.set([-1,0,0],0);params.set([0,tiltC,-tiltS],4);
   params.set([aside*UNIT,eye[0]*UNIT,eye[1]*UNIT],8);
   // Unpack where a ray of sunlight starts, in cells either side of the middle.
