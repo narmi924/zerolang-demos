@@ -1,0 +1,115 @@
+; The Room / studio. The cache holds world position, normal, RGB and sky visibility.
+; 0 camera, 64 sun and sky, 112 scene / occluder / sun sample byte counts,
+; 124 first architectural solid, 128 normal and albedo scratch, 160 window centre,
+; 256 solids (lo, hi, albedo). Cached normal.w holds reflected light on the floor.
+; 8192 aperture samples, 8448 hit points, 8704 normals, 8960 diffuse power,
+; 9216 solar disc offsets. All vector tables have a 16 byte stride.
+00 61 73 6d 01 00 00 00
+01 1d 05 60 03 7b 7b 7f 01 7d 60 04 7d 7d 7d 7f 00 60 01 7f 01 7f
+60 02 7b 7b 01 7d 60 00 00
+03 06 05 00 01 02 03 04
+05 06 01 01 c1 01 c1 01
+07 11 04 01 6d 02 00 01 63 00 01 01 70 00 02 01 62 00 04
+0a a5 0a 05
+; @trace. Nearest surface for camera and aperture rays, early exit for shadow rays.
+81 02 03 01 7f 03 7d 06 7b
+43 00 00 80 3f fd 13 22 0c 20 01 fd e7 01 21 07
+43 00 00 80 7f 21 04
+20 02 41 02 46 04 40 41 00 28 02 7c 21 03 0b ; diffuse proxy excludes furniture
+02 40 03 40
+20 03 41 80 30 4f 0d 01
+20 03 20 02 41 04 71 28 02 70 4f 0d 01
+20 03 fd 00 04 80 02 20 00 fd e5 01 20 07 fd e6 01 21 08
+20 03 fd 00 04 90 02 20 00 fd e5 01 20 07 fd e6 01 21 09
+20 08 20 09 fd e8 01 22 0a fd 1f 00
+20 0a fd 1f 01 97 20 0a fd 1f 02 97 22 05
+20 04 5d 20 05 43 00 00 00 00 5e 71 04 40
+20 08 20 09 fd e9 01 22 0b fd 1f 00
+20 0b fd 1f 01 96 20 0b fd 1f 02 96 20 05 5e 04 40
+20 02 41 04 46 04 40 43 00 00 00 00 0f 0b
+20 05 21 04
+41 00 20 0c 20 0c fd e1 01 20 08 20 09 fd 44 fd 52
+20 0a 20 05 fd 13 fd 41 fd 4e fd 0b 04 80 01
+41 00 20 03 fd 00 04 a0 02 fd 0b 04 90 01
+0b 0b 20 03 41 30 6a 21 03 0c 00 0b 0b 20 04 0b
+; @camera. c(x,y,focal,slot). Find the surface once and cache its access to sky light.
+f5 03 03 02 7f 04 7b 02 7d
+20 03 41 ff ff 0f 71 41 30 6c 21 04
+41 00 fd 00 04 00 21 06
+41 00 fd 00 04 10 20 02 fd 13 fd e6 01
+41 00 fd 00 04 20 20 00 fd 13 fd e6 01 fd e4 01
+41 00 fd 00 04 30 20 01 fd 13 fd e6 01 fd e4 01 21 07
+20 04 20 06 20 07 20 06 20 07 41 00 10 00 fd 13 fd e6 01 fd e4 01
+41 00 fd 00 04 80 01 22 08 43 6f 12 83 3a fd 13 fd e6 01 fd e4 01
+22 06 fd 0b 04 80 80 04
+20 04 20 08 fd 0b 04 90 80 04
+43 00 00 80 3f 21 0a
+02 40 03 40
+20 05 41 80 30 4f 0d 01
+20 05 41 00 28 02 70 4f 0d 01
+20 06 20 05 fd 00 04 80 02 fd e9 01 20 05 fd 00 04 90 02 fd e8 01
+20 06 fd e5 01 22 09 20 08 10 03 43 6f 12 03 ba 5e 04 40
+20 09 20 09 10 03 20 0a 96 21 0a 0b
+20 05 41 30 6a 21 05 0c 00 0b 0b
+41 00 fd 00 04 a0 01 20 06 fd e5 01 22 09 20 09 10 03 21 0b
+20 04 41 00 fd 00 04 90 01
+43 00 00 80 3f 43 00 00 a0 3d 20 0a 91 43 cd cc cc 3d 92 95 93 ; contact falloff
+43 00 00 00 40 20 09 20 08 10 03 43 00 00 00 00 97
+43 00 00 80 40 94 20 0b 91 95 92 43 00 00 40 40 20 0b 92 95
+43 00 00 00 3e 92 94 fd 20 03 fd 0b 04 a0 80 04
+20 06 fd 1f 01 43 0a d7 a3 3c 5d 20 08 fd 1f 01 43 00 00 00 3f 5e 71 04 40
+20 06 fd 1f 00 43 0a d7 23 40 94 20 06 fd 1f 02 22 0a 20 0a 94
+43 00 00 80 3b 94 92 22 0a 20 0a 8e 93 ; grain across each plank
+43 00 00 00 3f 93 8b 43 00 00 80 3e 92 22 0a 20 0a 94
+43 00 00 18 41 94 22 0a 20 0a 90 93 8b 43 00 00 80 3e 94
+43 00 00 70 3f 92 21 0a
+20 04 20 04 fd 00 04 a0 80 04 20 0a fd 13 fd e6 01 fd 0b 04 a0 80 04
+20 06 20 07 20 07 fd 1f 01 8c fd 20 01 41 00 10 00 1a ; mirror the view at the floor
+20 04 41 00 2a 02 90 01 43 00 00 00 3c 94 20 0a 94 38 02 9c 80 04
+0b 0b
+; @pixel. p(slot) -> little-endian RGBA. Gather a diffuse bounce from the window samples.
+82 03 03 03 7f 06 7b 03 7d
+20 00 41 ff ff 0f 71 41 30 6c 22 01 fd 00 04 80 80 04 21 04
+20 01 fd 00 04 90 80 04 21 05
+20 01 fd 00 04 a0 80 04 21 06
+41 00 fd 00 04 60 21 07
+02 40 03 40
+20 02 41 c0 01 4f 0d 01
+20 02 fd 00 04 80 42 20 04 fd e5 01 22 08 20 05 10 03 22 0a
+43 00 00 00 00 5e 04 40
+20 08 20 02 fd 00 04 80 44 10 03 8c 22 0b 43 00 00 00 00 5e 04 40
+20 08 20 08 10 03 43 00 00 00 3f 92 21 0c
+20 07 20 02 fd 00 04 80 46 20 0a 20 0b 94 20 0c 20 0c 94 95 fd 13
+fd e6 01 fd e4 01 21 07
+0b 0b 20 02 41 10 6a 21 02 0c 00 0b 0b
+20 07 20 06 fd 1f 03 fd 13 fd e6 01 21 07
+41 00 fd 00 04 40 22 09 20 05 10 03 22 0a
+43 00 00 00 00 5e 04 40
+41 00 21 02
+02 40 03 40
+20 02 41 80 02 4f 0d 01
+20 02 41 00 28 02 78 4f 0d 01
+20 04 20 09 20 02 fd 00 04 80 48 fd e4 01 41 04 10 00
+43 00 00 00 00 5e 20 03 6a 21 03
+20 02 41 10 6a 21 02 0c 00 0b 0b
+20 07 41 00 fd 00 04 50 20 03 b3 20 0a 94 43 00 00 80 41 94 20 02 b3 95
+fd 13 fd e6 01 fd e4 01 21 07 0b
+20 06 20 07 fd e6 01 20 05 fd 1f 03 fd 13 fd e4 01
+22 07 20 07 43 00 00 80 3f fd 13 fd e4 01 fd e7 01
+fd e3 01 43 00 00 80 43 fd 13 fd e6 01 fd f8 01 21 05
+20 05 20 05 fd 86 01 22 05 20 05 fd 66 fd 1b 00
+41 80 80 80 78 72 0b
+; @dot. Ignore lane 3.
+1a 00 20 00 20 01 fd e6 01 22 00 fd 1f 00 20 00 fd 1f 01 92 20 00 fd 1f 02 92 0b
+; @bounce. b() traces sunlight into the room from twelve points across the aperture.
+89 01 02 01 7f 03 7b
+41 00 fd 00 04 40 21 01
+02 40 03 40
+20 00 41 c0 01 4f 0d 01
+20 00 20 00 fd 00 04 80 40 22 02 20 01
+20 02 20 01 fd e1 01 41 02 10 00 fd 13 fd e6 01 fd e5 01 fd 0b 04 80 42
+20 00 41 00 fd 00 04 80 01 22 03 fd 0b 04 80 44
+20 00 41 00 fd 00 04 90 01 41 00 fd 00 04 50 fd e6 01
+20 03 20 01 10 03 20 01 fd 1f 00 8c 94 43 00 00 40 3f 94 fd 13 fd e6 01
+fd 0b 04 80 46
+20 00 41 10 6a 21 00 0c 00 0b 0b 0b

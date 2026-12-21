@@ -3,72 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#d2cdbd">
-<title>Encounter — Zerolang Demos</title>
-<style>
-*{box-sizing:border-box}
-:root{color-scheme:light;--ink:#1f1c18;--soft:#59534a;--rule:#59534a55;--serif:Georgia,"Times New Roman","Songti SC","Noto Serif CJK SC",SimSun,serif}
-html,body{height:100%}
-body{margin:0;background:#d2cdbd;color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden}
-button,a{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0;border-radius:0}
-button{min-height:42px;touch-action:manipulation}
-a{display:inline-flex;align-items:center;text-decoration:none}
-:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
-svg{display:block;flex-shrink:0}
-canvas,#hand{position:fixed;inset:0;width:100%;height:100%}
-canvas{touch-action:none;cursor:crosshair}
-#hand{pointer-events:none;fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-header,footer{position:fixed;inset-inline:0;width:min(92%,1640px);margin-inline:auto;display:flex;align-items:center;pointer-events:none}
-header>*,footer button,footer a{pointer-events:auto}
-header{top:0;justify-content:space-between;min-height:clamp(62px,9vh,92px);gap:24px}
-.brand{display:flex;align-items:center;gap:9px;font-size:17px;font-weight:600;line-height:1;letter-spacing:-.035em}
-.brand span{font-weight:400;color:var(--soft);letter-spacing:-.015em}
-nav{display:flex;align-self:stretch;gap:clamp(14px,1.9vw,32px);margin-left:auto}
-nav a{font-size:14px;color:var(--soft)}
-nav a:hover{color:var(--ink)}
-nav a[aria-current]{color:var(--ink);font-weight:600}
-.language{display:flex;flex:none;white-space:nowrap;align-items:center;gap:13px;color:var(--soft);font-size:13px;line-height:1.25}
-.language::before{content:"";height:15px;width:1px;background:var(--rule);margin-right:clamp(2px,.8vw,14px)}
-.language button[aria-pressed=true]{color:var(--ink);font-weight:600}
-footer{bottom:clamp(22px,4.4vh,44px);align-items:flex-end;justify-content:space-between;gap:40px}
-h1{font:400 clamp(52px,5.6vw,92px)/1 var(--serif);letter-spacing:-.05em;margin:0 0 16px -.045em}
-:lang(zh-CN) h1{font-family:"STKaiti",KaiTi,"Songti SC",SimSun,serif;letter-spacing:.07em;font-size:clamp(48px,5.2vw,84px)}
-p{margin:0;font-size:clamp(15px,1.1vw,18px);line-height:1.6;max-width:35ch;text-wrap:pretty}
-:lang(zh-CN) p{line-height:1.8;max-width:25em}
-.tools{display:flex;align-items:center;gap:clamp(16px,1.8vw,30px);font-size:14px;white-space:nowrap}
-#starts{display:flex;gap:clamp(16px,1.8vw,30px)}
-#starts button{color:var(--soft);border-bottom:1.5px solid transparent;min-height:34px}
-#starts button:hover{color:var(--ink)}
-#starts button[aria-pressed=true]{color:var(--ink);border-color:var(--ink)}
-#play{display:grid;place-items:center;width:42px;border:1px solid var(--ink);border-radius:50%}
-#play[aria-pressed=true] .play,#play[aria-pressed=false] .pause{display:none}
-.source{gap:9px;min-height:42px}
-.source:hover{text-decoration:underline;text-underline-offset:4px}
-@media(max-width:1000px){.brand div{display:none}}
-@media(max-width:760px){
-  header{min-height:56px;gap:14px}
-  nav{min-width:0;overflow-x:auto;scrollbar-width:none;gap:18px;mask-image:linear-gradient(90deg,#000 86%,#0000)}
-  nav::after{content:"";flex:0 0 9%}
-  nav a{flex:none;font-size:13px}
-  .language{font-size:13px;gap:9px}
-  footer{flex-direction:column;align-items:stretch;gap:14px;bottom:18px}
-  h1,:lang(zh-CN) h1{font-size:46px;margin-bottom:8px}
-  p{font-size:14px}
-  .tools{justify-content:space-between;gap:10px;font-size:13px}
-  #starts{gap:14px}
-}
-</style>
+<meta name="theme-color" content="#bdcfde">
+<title>Fire — Zerolang Demos</title>
+<link rel="stylesheet" href="stage.css">
 </head>
-<body>
+<body class="fire">
 <canvas role="img"></canvas>
-<svg id="hand" aria-hidden="true"><path/></svg>
 <header>
   <a class="brand" href="https://github.com/vercel-labs/zerolang">
     <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2 8c7 0 8-7 15-4s6 7 6 7M3 15c6 0 8-9 14-6s5 8 5 8M5 21c5 0 7-9 12-7s2 8 2 8"/></svg>
     <div><span data-zh="基于">made with</span> zerolang</div>
   </a>
   <nav aria-label="Experiments">
-    <a href="index.html" aria-current="page" data-zh="星系">Galaxies</a>
+    <a href="index.html" aria-current="page" data-zh="钻石">Diamond</a>
+    <a href="encounter.html" data-zh="星系">Galaxies</a>
+    <a href="room.html" data-zh="暗室">Room</a>
     <a href="regrow.html" data-zh="再生">Axolotl</a>
     <a href="zheng.html" data-zh="古筝">Strings</a>
     <a href="tide.html" data-zh="水波">Waves</a>
@@ -82,275 +31,23 @@ p{margin:0;font-size:clamp(15px,1.1vw,18px);line-height:1.6;max-width:35ch;text-
 </header>
 <footer>
   <div>
-    <h1 data-zh="相遇">Encounter</h1>
-    <p data-zh="拖动，把一个星系扔向另一个。每颗星都只受引力牵引，长尾和圆环是自己甩出来的。">Drag to throw a galaxy at the others. Every star only falls. Gravity draws the tails and rings by itself.</p>
+    <h1 data-zh="火彩">Fire</h1>
+    <p data-zh="同一颗钻石。光在里面只反弹一次，它几乎是块黑石头。把次数拉上去，看它亮起来。拖动可以滚一滚，暂停时最清楚。">Let light bounce once inside a diamond and it is nearly black. Raise the count and watch it wake up. Drag to roll it, pause for the sharpest view.</p>
   </div>
   <div class="tools">
-    <div id="starts" role="group" aria-label="Galaxies to start from">
-      <button type="button" data-zh="触须">Antennae</button>
-      <button type="button" data-zh="车轮">Cartwheel</button>
-      <button type="button" data-zh="涡状">Whirlpool</button>
+    <div class="pair" role="group" aria-label="Material">
+      <button class="edition" type="button" aria-pressed="true" data-zh="钻石">Diamond</button>
+      <button class="edition" type="button" aria-pressed="false" data-zh="玻璃">Glass</button>
     </div>
+    <label class="scrub"><span data-zh="反弹">Bounces</span><input type="range" id="depth" min="0" max="5" step="1" value="5"><output for="depth">32</output></label>
     <button type="button" id="play" aria-pressed="true"><svg class="play" width="18" height="18" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M6 3.4 17 10 6 16.6Z"/></svg><svg class="pause" width="18" height="18" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5 4h3v12H5zm7 0h3v12h-3z"/></svg></button>
-    <a class="source" href="encounter.hex" download><span data-zh="434 字节核心">434-byte core</span><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 1v9m-4-4 4 4 4-4M2 11v3h12v-3"/></svg></a>
+    <a class="source" href="fire.hex" download><span data-zh="1,021 字节核心">1,021-byte core</span><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 1v9m-4-4 4 4 4-4M2 11v3h12v-3"/></svg></a>
   </div>
 </footer>
-<script type="module">
-const $=s=>document.querySelector(s),all=s=>document.querySelectorAll(s);
-const prefs='zerolang-demos-language';
-let language=location.hash.slice(1);
-if(!['en','zh'].includes(language)){try{language=localStorage.getItem(prefs)}catch{}}
-let zh=language==='zh';
-const tr=(en,cn)=>zh?cn:en;
-const play=$('#play'),stage=$('canvas'),note=$('p');
-let playing=!matchMedia('(prefers-reduced-motion: reduce)').matches;
-function updatePlay(){
-  play.setAttribute('aria-pressed',playing);
-  play.title=playing?tr('Pause','暂停'):tr('Play','播放');play.setAttribute('aria-label',play.title);
-}
-function localize(){
-  const lang=tr('en','zh');
-  document.documentElement.lang=tr('en','zh-CN');
-  document.title=tr('Encounter — Zerolang Demos','相遇 — Zerolang 实验');
-  for(const item of all('[data-zh]')){item.dataset.en??=item.textContent;item.textContent=tr(item.dataset.en,item.dataset.zh)}
-  for(const button of all('[data-lang]'))button.setAttribute('aria-pressed',button.dataset.lang===lang);
-  for(const link of all('nav a'))link.hash=lang;
-  stage.setAttribute('aria-label',tr('Galaxies passing each other on a photographic plate. Drag to throw another one.','照相底片上擦肩而过的星系，拖动可以再扔一个。'));
-  $('.source').title=tr('Download the Wasm source (.hex)','下载 Wasm 源码（.hex）');
-  updatePlay();
-}
-for(const button of all('[data-lang]'))button.onclick=()=>{
-  zh=button.dataset.lang==='zh';
-  try{localStorage.setItem(prefs,button.dataset.lang)}catch{}
-  if(location.hash)history.replaceState(null,'','#'+button.dataset.lang);
-  localize();
-};
-localize();
-
-// Unchanged bytes packed from encounter.hex by Zerolang.
-const payload='AGFzbQEAAAABBwFgA39/fQADAgEABQQBAWFhBxECBHN0ZXAAAAZtZW1vcnkCAAqBAwH+AgICfwp7AkADQCADQYCAwABPDQEgAyAATw0BIAP9AAQAIQUgA/0ABICAQCEGIAP9AASAgIABIQcgA/0ABICAwAEhCCAD/QAEgICAAiEJIAP9AASAgMACIQpBACEEAkADQCAEQRxPDQEgBCABTw0BIAT9CQIAIAX95QEiCyAL/eYBIAT9CQKAgEAgBv3lASIMIAz95gH95AEgBP0JAoCAgAEgB/3lASINIA395gH95AEgBP0JAqCAgAP95AEiDv3jASAO/eYBIQ4gBCoCgICAAyAClP0TIA795wEhDiAIIAsgDv3mAf3kASEIIAkgDCAO/eYB/eQBIQkgCiANIA795gH95AEhCiAEQQRqIQQMAAsLIAMgCP0LBICAwAEgAyAJ/QsEgICAAiADIAr9CwSAgMACIAMgBSAIIAL9E/3mAf3kAf0LBAAgAyAGIAkgAv0T/eYB/eQB/QsEgIBAIAMgByAKIAL9E/3mAf3kAf0LBICAgAEgA0EQaiEDDAALCws=';
-const bytes=Uint8Array.from(atob(payload),c=>c.charCodeAt(0));
-const {memory,step}=(await WebAssembly.instantiate(bytes)).instance.exports;
-const COLUMN=262144,SLOTS=4,EACH=44000;
-const column=k=>new Float32Array(memory.buffer,k*COLUMN*4,COLUMN);
-const [X,Y,Z,VX,VY,VZ]=[0,1,2,3,4,5].map(column);
-const pull=new Float32Array(memory.buffer,0x600000,SLOTS),soft=new Float32Array(memory.buffer,0x600020,SLOTS);
-
-// A disc of stars on circular orbits, a small round bulge, and a faint two-armed pattern to start with.
-let used=0,next=0;
-const gauss=()=>Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(6.2832*Math.random());
-function galaxy(slot,{mass=1,size=1,at=[0,0,0],going=[0,0,0],tilt=0,turn=0,spin=1,arms=.5}){
-  const e2=(.27*size)**2;
-  pull[slot]=mass;soft[slot]=e2;
-  X[slot]=at[0];Y[slot]=at[1];Z[slot]=at[2];VX[slot]=going[0];VY[slot]=going[1];VZ[slot]=going[2];
-  const ct=Math.cos(tilt),st=Math.sin(tilt),cn=Math.cos(turn),sn=Math.sin(turn);
-  for(let n=0;n<EACH;n++){
-    const i=SLOTS+slot*EACH+n;let p,v;
-    if(n<EACH*.13){
-      const r=.17*size*Math.sqrt(1/(Math.random()**(-2/3)-.98)),c=2*Math.random()-1,s=Math.sqrt(1-c*c),a=6.2832*Math.random();
-      const rr=Math.min(r,size*.6),speed=Math.sqrt(mass*rr*rr/(rr*rr+e2)**1.5),u=6.2832*Math.random();
-      const A=[s*Math.cos(a),s*Math.sin(a),c],B=[-Math.sin(a),Math.cos(a),0],C=[c*Math.cos(a),c*Math.sin(a),-s];
-      p=A.map(q=>q*rr);v=B.map((q,k)=>speed*(q*Math.cos(u)+C[k]*Math.sin(u)));
-    }else{
-      let r;do r=-.31*Math.log(Math.random()*Math.random());while(r>1.22);
-      let a=6.2832*Math.random();
-      a-=arms*.5*Math.sin(2*(a-3.1*Math.log(r+.12)*-1));
-      r*=size;
-      const speed=Math.sqrt(mass*r*r/(r*r+e2)**1.5),hot=.045*speed;
-      p=[r*Math.cos(a),r*Math.sin(a),.018*size*gauss()];
-      v=[-speed*Math.sin(a)*spin+hot*gauss(),speed*Math.cos(a)*spin+hot*gauss(),.5*hot*gauss()];
-    }
-    const put=q=>{const y=q[1]*ct-q[2]*st,z=q[1]*st+q[2]*ct;return[q[0]*cn+z*sn,y,-q[0]*sn+z*cn]};
-    p=put(p);v=put(v);
-    X[i]=at[0]+p[0];Y[i]=at[1]+p[1];Z[i]=at[2]+p[2];
-    VX[i]=going[0]+v[0];VY[i]=going[1]+v[1];VZ[i]=going[2]+v[2];
-  }
-}
-// Two bodies on a parabola that will pass within q of each other, seen from their common centre.
-function parabola(m1,m2,q,d,energy=1){
-  const M=m1+m2,h=Math.sqrt(2*M*q),c=2*q/d-1,s=Math.sqrt(1-c*c);
-  const vt=h/d*energy,vr=-Math.sqrt(Math.max(0,2*M/d-h*h/d/d))*energy;
-  const p=[d*c,-d*s],v=[vr*c+vt*s,-vr*s+vt*c];
-  return[[p.map(x=>-x*m2/M),v.map(x=>-x*m2/M)],[p.map(x=>x*m1/M),v.map(x=>x*m1/M)]].map(([a,b])=>({at:[...a,0],going:[...b,0]}));
-}
-const starts=[
-  ()=>{const[a,b]=parabola(1,1,1,3.3,.74);galaxy(0,{...a,tilt:.35,turn:.3});galaxy(1,{...b,tilt:-.5,turn:-.25});return{tilt:-.45,turn:.1,high:5.4,length:7.8}},
-  ()=>{galaxy(0,{size:1.12,arms:.2});galaxy(1,{mass:.5,size:.5,at:[.07,.04,-2.1],going:[0,0,.95]});return{tilt:-.92,turn:.3,high:4.2,length:8.6}},
-  ()=>{const[a,b]=parabola(1,.4,1,2.9,.72);galaxy(0,{...a,size:1.2,tilt:.15});galaxy(1,{...b,mass:.4,size:.55,tilt:.9,turn:.6});return{tilt:-.35,turn:0,high:4.7,length:8}},
-];
-let view,zoom=5,start=0,clock=0,thrown=false,cam=[0,0,0],spin=0;
-function begin(k){
-  start=k;pull.fill(0);soft.fill(1);used=next=2;clock=0;thrown=false;
-  view=starts[k]();cam=[0,0,0];spin=0;zoom=view.high;centre(1);
-  for(const[i,b]of[...all('#starts button')].entries())b.setAttribute('aria-pressed',i===k);
-  fresh=true;
-}
-all('#starts button').forEach((b,k)=>b.onclick=()=>{begin(k);if(!playing)paint()});
-function centre(rate){
-  let m=0;const c=[0,0,0];
-  for(let i=0;i<used;i++){m+=pull[i];c[0]+=X[i]*pull[i];c[1]+=Y[i]*pull[i];c[2]+=Z[i]*pull[i]}
-  for(let k=0;k<3;k++)cam[k]+=(c[k]/m-cam[k])*rate;
-  // Step back when the galaxies drift apart, and lean in again when they return.
-  let far=0;for(let i=0;i<used;i++)far=Math.max(far,Math.hypot(X[i]-cam[0],Y[i]-cam[1])*pull[i]**.25);
-  zoom+=(Math.min(11,Math.max(view.high,far*2+2.8))-zoom)*Math.min(1,rate*.9);
-}
-
-const gl=stage.getContext('webgl2',{alpha:false,antialias:false,preserveDrawingBuffer:false});
-if(!gl||!gl.getExtension('EXT_color_buffer_float')){note.textContent=tr('Open this page in a browser with WebGL 2.','请用支持 WebGL 2 的浏览器打开。');throw Error('WebGL 2 required')}
-gl.getExtension('OES_texture_float_linear');
-function program(v,f){
-  const p=gl.createProgram();
-  for(const[type,source]of[[gl.VERTEX_SHADER,v],[gl.FRAGMENT_SHADER,f]]){
-    const s=gl.createShader(type);gl.shaderSource(s,'#version 300 es\nprecision highp float;\n'+source);gl.compileShader(s);
-    if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));gl.attachShader(p,s);
-  }
-  gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(p));
-  const at={};for(let i=gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS)-1;i>=0;i--){const n=gl.getActiveUniform(p,i).name;at[n]=gl.getUniformLocation(p,n)}
-  return{p,at};
-}
-const stars=program(`layout(location=0) in float x;layout(location=1) in float y;layout(location=2) in float z;
-uniform vec3 cam;uniform vec4 look;uniform vec2 scale,shift;uniform float size,light;out float b;
-void main(){
-  vec3 p=vec3(x,y,z)-cam;
-  p=vec3(p.x*look.y+p.z*look.x,p.y,-p.x*look.x+p.z*look.y);
-  p=vec3(p.x,p.y*look.w-p.z*look.z,p.y*look.z+p.z*look.w);
-  float near=1./(1.-p.z*.07);
-  gl_Position=vec4(p.xy*scale*near+shift,0,1);
-  uint h=uint(gl_VertexID)*2654435761u;h^=h>>15;h*=2246822519u;h^=h>>13;
-  float r=float(h&65535u)/65535.;
-  b=light*(.45+.55*r+(r>.985?3.:0.));
-  gl_PointSize=size*(r>.985?1.5:1.);
-}`,`in float b;out vec4 o;void main(){vec2 p=gl_PointCoord*2.-1.;o=vec4(b*exp(-3.*dot(p,p)),0,0,1);}`);
-const sky=program(`layout(location=0) in vec3 s;uniform vec2 scale;uniform float px;out float b;void main(){gl_Position=vec4(s.xy,0,1);gl_PointSize=max(2.,s.z*px);b=min(4.,.25+s.z*.16);}`,
-`in float b;out vec4 o;void main(){vec2 p=gl_PointCoord*2.-1.;float d=length(p);o=vec4(b*smoothstep(1.,.55,d),0,0,1);}`);
-const quad='out vec2 uv;void main(){uv=vec2((gl_VertexID<<1)&2,gl_VertexID&2);gl_Position=vec4(uv*2.-1.,0,1);}';
-const keep=program(quad,'in vec2 uv;uniform float k;out vec4 o;void main(){o=vec4(0,0,0,k);}');
-// Silver on glass: exposure to density along a film curve, a halo from light bouncing in the glass, and grain.
-const plate=program(quad,`in vec2 uv;uniform sampler2D light,field;uniform vec2 px;uniform float dpr;out vec4 o;
-float h(vec2 p){p=fract(p*vec2(.1031,.1030));p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.x);}
-float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}
-void main(){
-  vec2 q=uv*px/dpr;
-  float e=texture(light,uv).r+texture(field,uv).r;
-  float halo=textureLod(light,uv,4.).r*.16+textureLod(light,uv,6.).r*.1;
-  float g=h(floor(uv*px))*.6+n(q*1.1)*.4;
-  float x=e+halo;
-  float d=2.15*(1.-exp(-1.15*x*(.62+.76*g)));
-  d+=.04*(g-.5)+.012*(n(q*.012)-.5)+.008*(n(q*.05)-.5);
-  vec2 c=uv-.5;d+=.15*smoothstep(.36,.8,length(c*vec2(1.,.92)));
-  vec3 base=mix(vec3(.842,.822,.758),vec3(.818,.800,.742),n(q*.003+4.));
-  vec3 col=base*pow(vec3(10.),-d*vec3(.86,.93,1.04)*.82);
-  o=vec4(col+vec3(.018,.014,.01),1);
-}`);
-const buffers=[0,1,2].map(k=>{const b=gl.createBuffer();return b});
-const vao=gl.createVertexArray();gl.bindVertexArray(vao);
-buffers.forEach((b,k)=>{gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,(SLOTS+SLOTS*EACH)*4,gl.DYNAMIC_DRAW);gl.enableVertexAttribArray(k);gl.vertexAttribPointer(k,1,gl.FLOAT,false,0,0)});
-const skyVao=gl.createVertexArray();gl.bindVertexArray(skyVao);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());
-const field=[];
-for(let i=0;i<520;i++){
-  const x=Math.random()*2-1,y=Math.random()*2-1,s=1.1+.55*Math.min(14,1/Math.sqrt(Math.random()+.003));
-  if((y<-.4||y>.8)&&(s>1.9||Math.random()<.8))continue; // few and faint where the words are
-  field.push(x,y,s);
-}
-gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(field),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,3,gl.FLOAT,false,0,0);
-const empty=gl.createVertexArray();
-let W,H,dpr,levels,fresh=true;const light=gl.createFramebuffer(),lightTex=gl.createTexture(),fieldTex=gl.createTexture();
-function texture(t,w,h,l){
-  gl.deleteTexture(t.t);t.t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t.t);gl.texStorage2D(gl.TEXTURE_2D,l,gl.R16F,w,h);
-  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,l>1?gl.LINEAR_MIPMAP_LINEAR:gl.LINEAR);
-  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
-  gl.bindFramebuffer(gl.FRAMEBUFFER,light);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,t.t,0);
-}
-const LT={t:lightTex},FT={t:fieldTex};
-function resize(){
-  dpr=Math.min(devicePixelRatio||1,innerWidth*innerHeight>1.6e6?1.5:2);
-  W=stage.width=Math.round(innerWidth*dpr);H=stage.height=Math.round(innerHeight*dpr);
-  gl.viewport(0,0,W,H);
-  texture(FT,W,H,1);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);
-  gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE);gl.useProgram(sky.p);gl.uniform1f(sky.at.px,dpr);gl.bindVertexArray(skyVao);gl.drawArrays(gl.POINTS,0,field.length/3);
-  texture(LT,W,H,7);fresh=true;paint();
-}
-const wide=()=>innerWidth<innerHeight?innerHeight/innerWidth*.72:1;
-let upload=true;
-function look(){
-  const t=view.turn+spin,k=view.tilt;
-  return[Math.sin(t),Math.cos(t),Math.sin(k),Math.cos(k)];
-}
-// Room for the words: to the left on a wide window, below on a tall one.
-const aside=()=>innerWidth>900?[.1,.04]:[0,.16];
-const high=()=>zoom*Math.max(1,wide());
-function paint(){
-  const n=SLOTS+used*EACH;
-  gl.bindVertexArray(vao);
-  [X,Y,Z].forEach((a,k)=>{gl.bindBuffer(gl.ARRAY_BUFFER,buffers[k]);gl.bufferSubData(gl.ARRAY_BUFFER,0,a,0,n)});
-  gl.bindFramebuffer(gl.FRAMEBUFFER,light);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,LT.t,0);
-  gl.enable(gl.BLEND);
-  const held=fresh?0:.72;fresh=false;
-  gl.blendFunc(gl.ZERO,gl.SRC_ALPHA);gl.useProgram(keep.p);gl.uniform1f(keep.at.k,held);gl.bindVertexArray(empty);gl.drawArrays(gl.TRIANGLES,0,3);
-  gl.blendFunc(gl.ONE,gl.ONE);gl.useProgram(stars.p);gl.bindVertexArray(vao);
-  const s=2/high();
-  gl.uniform3f(stars.at.cam,...cam);gl.uniform4f(stars.at.look,...look());gl.uniform2f(stars.at.scale,s*H/W,s);gl.uniform2f(stars.at.shift,...aside());
-  const size=Math.max(1.8,H/900*1.9);
-  gl.uniform1f(stars.at.size,size);gl.uniform1f(stars.at.light,(1-held)*.3*(H/900)**2*(5.2/high())**1.5/(size*size)*3.4);
-  gl.drawArrays(gl.POINTS,SLOTS,n-SLOTS);
-  gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.disable(gl.BLEND);
-  gl.useProgram(plate.p);gl.bindVertexArray(empty);
-  gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,LT.t);gl.generateMipmap(gl.TEXTURE_2D);
-  gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,FT.t);gl.activeTexture(gl.TEXTURE0);
-  gl.uniform1i(plate.at.light,0);gl.uniform1i(plate.at.field,1);gl.uniform2f(plate.at.px,W,H);gl.uniform1f(plate.at.dpr,dpr);
-  gl.drawArrays(gl.TRIANGLES,0,3);
-}
-const DT=.0125;
-function advance(steps){
-  for(let i=0;i<steps;i++)step((SLOTS+used*EACH)*4,SLOTS*4,DT);
-  clock+=steps*DT;spin+=steps*DT*.016;centre(.02);
-}
-let last=0,owed=0,frame;
-function tick(now){
-  const dt=Math.min(now-last,50);last=now;
-  if(!drag)owed+=dt*.001*.72;
-  const steps=Math.min(4,Math.floor(owed/DT));owed=Math.min(owed-steps*DT,DT*2);
-  if(steps)advance(steps);
-  if(!thrown&&clock>view.length)begin((start+1)%starts.length);
-  paint();
-  if(playing)frame=requestAnimationFrame(tick);
-}
-function run(){cancelAnimationFrame(frame);last=performance.now();frame=requestAnimationFrame(tick)}
-play.onclick=()=>{playing=!playing;if(playing)run();else cancelAnimationFrame(frame);updatePlay()};
-
-// Throw: press where the galaxy starts, pull towards where it should go.
-const hand=$('#hand path');let drag=null;
-function place(px,py){ // from the screen into the plane through the common centre
-  const s=high()/innerHeight,[l,t]=aside(),x=(px-innerWidth*(1+l)/2)*s,y=(innerHeight*(1-t)/2-py)*s;
-  return direction(x,y).map((q,k)=>q+cam[k]);
-}
-function direction(x,y){
-  const[sy,cy,sx,cx]=look();
-  const a=[x,y*cx,-y*sx];
-  return[a[0]*cy-a[2]*sy,a[1],a[0]*sy+a[2]*cy];
-}
-function arrow(){
-  const[x0,y0,x1,y1]=drag,l=Math.hypot(x1-x0,y1-y0),a=Math.atan2(y1-y0,x1-x0),r=15;
-  let d=`M${x0-r} ${y0}a${r} ${r*.92} 8 1 1 ${r*.2} ${r*.45}`;
-  if(l>r+8)d+=`M${x0+Math.cos(a)*r} ${y0+Math.sin(a)*r}Q${(x0+x1)/2+3*Math.sin(a)} ${(y0+y1)/2-3*Math.cos(a)} ${x1} ${y1}l${-13*Math.cos(a-.45)} ${-13*Math.sin(a-.45)}M${x1} ${y1}l${-12*Math.cos(a+.5)} ${-12*Math.sin(a+.5)}`;
-  hand.setAttribute('d',d);
-}
-stage.onpointerdown=e=>{if(!e.isPrimary)return;stage.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,e.clientX,e.clientY];arrow()};
-stage.onpointermove=e=>{if(!drag)return;drag[2]=e.clientX;drag[3]=e.clientY;arrow()};
-stage.onpointerup=e=>{
-  if(!drag)return;
-  const[x0,y0,x1,y1]=drag,s=high()/innerHeight*1.15;drag=null;hand.setAttribute('d','');
-  // Match the group's own drift, then add the throw.
-  let m=0;const own=[0,0,0];for(let i=0;i<used;i++){m+=pull[i];[VX,VY,VZ].forEach((v,k)=>own[k]+=v[i]*pull[i])}
-  const slot=used<SLOTS?used++:(next=(next-1)%(SLOTS-2)+2,next);
-  const mass=.4+.45*Math.random();
-  galaxy(slot,{mass,size:.5+.55*mass,at:place(x0,y0),going:direction((x1-x0)*s,(y0-y1)*s).map((q,k)=>q+own[k]/m),tilt:view.tilt*.6+(Math.random()-.5)*2,turn:(Math.random()-.5)*1.6,spin:Math.random()<.7?1:-1});
-  thrown=true;for(const b of all('#starts button'))b.setAttribute('aria-pressed',false);
-  if(!playing)play.click();
-};
-stage.onpointercancel=()=>{drag=null;hand.setAttribute('d','')};
-begin(0);resize();addEventListener('resize',resize);
-if(playing)run();else{advance(330);fresh=true;paint()}
+<script>
+// Unchanged bytes packed from fire.hex by Zerolang.
+const payload='AGFzbQEAAAABIAVgAnt/AXtgAnt7AX1gBHt7f30BfWADf319AX9gAX8AAwYFAAECAwQFBgEBgAKAAgcNAwFtAgABcAADAWwABAqxBwVBACAA/R8A/RMgAUH/D3EiAf0ABIAI/eYBIAD9HwH9EyAB/QAEkAj95gH95AEgAP0fAv0TIAH9AASgCP3mAf3kAQsaACAAIAH95gEiAP0fACAA/R8BkiAA/R8CkgvuBAMCfwp9CXtDAACAPyEHIAJBMHEiAioCDCEGAkADQCAEQQAoAmhLDQFDADwcRv0TIhD94QEhEUEAKAJkBEBBACEFA0AgASAFEAAiEyAY/UQhFSAF/QAEsAggACAFEAD95QEgE/3nASEUIBEgFCAV/VD96wEhESAVIBQgEP1D/U4hFSAUIBAgFf1SIRAgBf0RIBIgFf1SIRIgBUHAAGoiBUGACEkNAAsLQQAgEv0LBMACIBD9HwAgEP0fAZYgEP0fAiAQ/R8DlpYiCf0TIBD9Qf2kAWgiBUEEdCAFQQJ0KALAAmpB/wdx/QAEgBghFiAAIAEgCf0T/eYB/eQBIQAgASAWEAEgESAJ/RP9Q/2jAbKUIgogBpQiCyALlEMAAIA/kiAGIAaUk0MI5Twel5EhDCALIAyTIAsgDJKVIg0gDZQgBiAMlCIOIAqTIA4gCpKVIg0gDZSSQwAAAD+UIQ0gASAG/RP95gEgFiAMIAuT/RP95gH95AEhFyABIBYgCiAKkv0T/eYB/eUBIQEgByAHIA2UIgeTIQ4gBEUEQCAXIAH94QEhF/3hASEBIA4gByEOIQcLIBdBgAgQAEEA/QAEsBD95AEgGP3pASIVIBUQASAOlCAIkiEIIBf9HwEgD10EQCAAIBcgAP0fASAX/R8Blf0T/eYB/eUBIAL9AASAAf3kAUMAgP9D/RP96AH9+QEiFf0bAEEEdCAV/RsCQQ10aiACQQJ2akH///8BcSIFIAUqAoCABCILIA4gA5SSOAKAgAQgCCALIA6UkiEICyACKgJMIQYgB0MK1yM8XQ0BIARBAWoiBEEhSQ0ACwsgCAuvAQIBfwJ7A0BBAP0ABCAgAf0TQQD9AAQA/eYBIAL9E0EA/QAEEP3mAf3kASAD/QAEwAH95AEiBCAEIAQQAZH9E/3nASADQwAAAAAQAv0TIAP9AASAAv3mASAF/eQBIQUgA0EQaiIDQcAASQ0ACyAAQfD//wNxIgAgAP0ABICAgARBAP0JAmD95gEgBf3kASIF/QsEgICABCAF/eMB/fkBIgUgBf2GASIFIAX9Zv0bAAsxACAA/RFBAP0ABDD9tQH9+gFBAP0ABED95gFBAP0ABFAgAEEDcUEEdEEAKgJwEAIaCw==';
 </script>
+<script src="fire.js"></script>
 </body>
 </html>

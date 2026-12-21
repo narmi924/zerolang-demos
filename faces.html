@@ -5,133 +5,21 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#131214">
 <title>Duet — Zerolang Demos</title>
-<style>
-*{box-sizing:border-box}
-:root{
-  color-scheme:dark;
-  --paper:#131214;--ink:#f4efe9;--soft:#b9b2ab;--rule:#403b38;--accent:#efbf8c;
-  --serif:Georgia,"Times New Roman","Songti SC","Noto Serif CJK SC",SimSun,serif;
-}
-body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
-button,input,a{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0;border-radius:0}
-button{min-height:42px;touch-action:manipulation}
-a{display:inline-flex;align-items:center;text-decoration:none}
-button:hover,a:hover{color:var(--accent)}
-:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
-button:disabled{opacity:.38;cursor:default}
-svg{display:block;flex-shrink:0}
-body>header,main{width:min(90%,1560px);margin-inline:auto}
-header,nav,.brand,.language,.transport,.tools,form,.facts{display:flex;align-items:center}
-header{justify-content:space-between;min-height:clamp(68px,10vh,100px);border-bottom:1px solid var(--rule);gap:24px}
-.brand{gap:9px;font-size:17px;font-weight:600;line-height:1;letter-spacing:-.035em}
-.brand svg{color:var(--accent)}
-.brand span{font-weight:400;color:var(--soft);letter-spacing:-.015em}
-nav{align-self:stretch;gap:clamp(14px,1.9vw,32px);margin-left:auto}
-nav a{position:relative;font-size:14px;color:var(--soft)}
-nav a[aria-current]{color:var(--ink)}
-nav a[aria-current]::after{content:"";position:absolute;bottom:-1px;inset-inline:0;height:2px;background:var(--accent)}
-.language{flex:none;white-space:nowrap;gap:13px;color:var(--soft);font-size:13px;line-height:1.25;margin-left:1vw}
-.language::before{content:"";height:15px;width:1px;background:var(--rule);margin-right:clamp(6px,1vw,24px)}
-.language button[aria-pressed=true]{color:var(--ink);font-weight:600}
-main{
-  min-height:calc(100svh - clamp(68px,10vh,100px));
-  display:grid;align-content:center;align-items:start;
-  grid-template-columns:clamp(244px,22vw,332px) minmax(0,1fr);
-  grid-template-areas:"intro art" "form art" "facts controls";
-  grid-template-rows:auto auto auto;column-gap:clamp(38px,5.6vw,110px);
-  padding:5vh 0 7vh;
-}
-.intro{grid-area:intro;align-self:end}
-h1{font:400 clamp(62px,6.5vw,100px)/1.04 var(--serif);letter-spacing:-.065em;margin:0 0 22px -.045em}
-:lang(zh-CN) h1{font-family:"STKaiti",KaiTi,"Songti SC",SimSun,serif;letter-spacing:.07em;font-size:clamp(50px,5.5vw,82px)}
-p{margin:0}
-#note{font-size:clamp(15px,1.13vw,18px);line-height:1.65;max-width:32ch;color:var(--soft);text-wrap:pretty}
-:lang(zh-CN) #note{line-height:1.9}
-form{grid-area:form;gap:18px;align-items:flex-end;padding-top:clamp(25px,5.2vh,64px);padding-bottom:20px}
-label{flex:1;min-width:0;font-size:13px;color:var(--soft)}
-input[type=text]{display:block;cursor:text;font:24px/1.4 var(--serif);letter-spacing:.03em;color:var(--ink);border-bottom:1px solid var(--rule);height:46px;width:100%;min-width:0}
-input[type=text]:focus{border-color:var(--accent)}
-.duet input[type=text]{font:28px/1.4 "STKaiti",KaiTi,var(--serif)}
-form button{background:var(--accent);color:var(--paper);padding:0 19px;border-radius:3px;font-size:14px;font-weight:600;height:44px;white-space:nowrap}
-form button:hover{background:var(--ink);color:var(--paper)}
-.art{grid-area:art;align-self:center;position:relative;min-width:0}
-canvas{display:block;width:100%}
-.tide canvas{aspect-ratio:16/9}
-.duet canvas{height:clamp(370px,min(62svh,43vw),790px);touch-action:none;cursor:grab}
-.duet canvas:active{cursor:grabbing}
-.facts,.tools{margin-top:24px;border-top:1px solid var(--rule);min-height:64px;padding-top:14px}
-.facts{grid-area:facts;align-self:start;justify-content:space-between;color:var(--soft);font-size:13px;gap:8px}
-.facts a{font-size:15px;color:var(--ink);gap:10px;min-height:38px}
-.facts a:hover{color:var(--accent)}
-.tools{grid-area:controls;gap:18px}
-.transport{gap:18px}
-.transport button{display:flex;align-items:center;justify-content:center;gap:8px;font-size:14px;white-space:nowrap}
-#play{width:42px;border:1px solid var(--rule);border-radius:50%}
-#play:hover{border-color:var(--accent)}
-#play[aria-pressed=true] .play,#play[aria-pressed=false] .pause{display:none}
-#play[data-back=true] .play{transform:scaleX(-1)}
-input[type=range]{flex:1 1 60px;min-width:28px;appearance:none;height:40px;margin:0;cursor:ew-resize;--at:0%;background:linear-gradient(to right,var(--accent) var(--at),var(--rule) var(--at)) center/100% 2px no-repeat}
-input[type=range]::-webkit-slider-thumb{appearance:none;width:12px;height:12px;border-radius:50%;background:var(--accent)}
-input[type=range]::-moz-range-thumb{border:none;width:12px;height:12px;border-radius:50%;background:var(--accent)}
-output{white-space:nowrap;text-align:right;font:inherit;min-width:2.1em}
-.angle{color:var(--soft);font-size:13px}
-#result{color:var(--accent);font-size:14px;margin-top:14px;line-height:1.55}
-#result:empty{margin:0}
-@media(min-width:901px){
-  .tide main{grid-template-columns:clamp(244px,22vw,332px) minmax(0, 117svh);justify-content:space-between}
-  #result{position:absolute;max-width:clamp(244px,22vw,332px)}
-  .intro{position:relative}
-  .tide form{padding-top:clamp(68px,9vh,100px)}
-}
-@media(max-width:900px){
-  body>header,main{width:min(91%,740px)}
-  header{gap:18px;min-height:66px}
-  main{grid-template-columns:minmax(0,1fr);grid-template-areas:"intro" "art" "controls" "form" "facts";align-content:start;padding:clamp(22px,4.5svh,46px) 0 24px}
-  .intro{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:0 32px;margin-bottom:25px}
-  h1,:lang(zh-CN) h1{font-size:52px;margin:0}
-  #note{max-width:46ch;font-size:15px}
-  #result{grid-column:1/-1}
-  .tools{margin-top:12px;min-height:50px;border:0;padding-top:0;gap:14px}
-  .duet canvas{height:clamp(255px,min(48svh,75vw),520px)}
-  form{padding:24px 0 6px;width:100%;gap:16px}
-  .facts{padding-top:8px;min-height:42px;margin-top:22px}
-  .brand div{display:none}
-}
-@media(max-width:560px){
-  header{min-height:60px;gap:12px}
-  .brand{font-size:15px;gap:5px}
-  .brand svg{width:20px}
-  nav{gap:16px;min-width:0;overflow-x:auto;scrollbar-width:none;mask-image:linear-gradient(90deg,#000 86%,#0000)}
-  nav::after{content:"";flex:0 0 9%}
-  nav a,.language{font-size:13px}
-  nav a{flex:none}
-  .language{gap:9px;margin:0}
-  .language::before{display:none}
-  .intro{display:block;margin-bottom:19px}
-  h1,:lang(zh-CN) h1{font-size:46px;margin-bottom:8px}
-  #note,:lang(zh-CN) #note{font-size:14px;line-height:1.56}
-  .tools,.transport{gap:12px}
-  .transport button{font-size:13px;gap:6px}
-  output{font-size:13px}
-  #play{min-height:38px;width:38px}
-  .duet .angle{display:none}
-  form{padding-top:18px}
-  input[type=text]{font-size:21px}
-}
-@media(max-width:560px){.brand div{display:none}}
-@media(max-width:365px){.transport button:not(#play) svg{display:none}nav{gap:10px}.language{gap:6px}.tools{gap:8px}}
-</style>
+<link rel="stylesheet" href="stage.css">
 </head>
 <body>
+<canvas role="img"></canvas>
 <header>
-  <a class="brand" href="https://github.com/vercel-labs/zerolang">
+  <a class="brand" aria-label="Zerolang" href="https://github.com/vercel-labs/zerolang">
     <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
       <path d="M2 8c7 0 8-7 15-4s6 7 6 7M3 15c6 0 8-9 14-6s5 8 5 8M5 21c5 0 7-9 12-7s2 8 2 8"/>
     </svg>
     <div><span data-zh="基于">made with</span> zerolang</div>
   </a>
   <nav aria-label="Experiments">
-    <a href="index.html" data-zh="星系">Galaxies</a>
+    <a href="index.html" data-zh="钻石">Diamond</a>
+    <a href="encounter.html" data-zh="星系">Galaxies</a>
+    <a href="room.html" data-zh="暗室">Room</a>
     <a href="regrow.html" data-zh="再生">Axolotl</a>
     <a href="zheng.html" data-zh="古筝">Strings</a>
     <a href="tide.html" data-zh="水波">Waves</a>
@@ -143,40 +31,25 @@ output{white-space:nowrap;text-align:right;font:inherit;min-width:2.1em}
     <button type="button" lang="zh-CN" aria-label="中文" data-lang="zh">中文</button>
   </div>
 </header>
-<main>
+<footer>
   <div class="intro">
     <h1 data-zh="双面">Duet</h1>
     <p id="note"></p>
   </div>
-  <div class="art">
-    <canvas role="img"></canvas>
-  </div>
   <div class="tools">
-    <div class="transport">
-      <button type="button" id="play" aria-pressed="false" aria-label="Play"><svg class="play" width="18" height="18" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M6 3.4 17 10 6 16.6Z"/></svg><svg class="pause" width="18" height="18" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5 4h3v12H5zm7 0h3v12h-3z"/></svg></button>
+    <form autocomplete="off">
+      <label><span class="sr" data-zh="正面">Front</span><input type="text" maxlength="1" value="你" required spellcheck="false"></label>
+      <label><span class="sr" data-zh="侧面">Side</span><input type="text" maxlength="1" value="我" required spellcheck="false"></label>
+      <button data-zh="雕刻">Carve</button>
+    </form>
+    <div class="scrub">
+      <input type="range" min="0" max="90" step="0.1" value="0" aria-label="Viewing angle">
+      <output>0°</output>
     </div>
-    <span class="angle" data-zh="正面">Front</span>
-    <input type="range" min="0" max="90" step="0.1" value="0" aria-label="Viewing angle">
-    <span class="angle" data-zh="侧面">Side</span>
-    <output>0°</output>
+    <button type="button" id="play" aria-pressed="false" aria-label="Play"><svg class="play" width="18" height="18" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M6 3.4 17 10 6 16.6Z"/></svg><svg class="pause" width="18" height="18" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5 4h3v12H5zm7 0h3v12h-3z"/></svg></button>
+    <a class="source" href="faces.hex" download><span><b>195</b><span data-zh=" 字节核心">-byte core</span></span><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 1v9m-4-4 4 4 4-4M2 11v3h12v-3"/></svg></a>
   </div>
-  <form autocomplete="off">
-    <label><span data-zh="正面">Front</span>
-      <input type="text" maxlength="1" value="你" required spellcheck="false">
-    </label>
-    <label><span data-zh="侧面">Side</span>
-      <input type="text" maxlength="1" value="我" required spellcheck="false">
-    </label>
-    <button data-zh="重新雕刻">Carve</button>
-  </form>
-  <div class="facts">
-    <span data-zh="Wasm 核心">Wasm core</span>
-    <a href="faces.hex" download>
-      <span data-zh="195 字节">195 bytes</span>
-      <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 1v9m-4-4 4 4 4-4M2 11v3h12v-3"/></svg>
-    </a>
-  </div>
-</main>
+</footer>
 <script type="module">
 const $=s=>document.querySelector(s);
 const all=s=>document.querySelectorAll(s);
@@ -202,10 +75,10 @@ function localize(){
   }
   for(const button of all('[data-lang]'))button.setAttribute('aria-pressed',button.dataset.lang===lang);
   for(const link of all('nav a'))link.hash=lang;
-  $('nav [aria-current]').scrollIntoView({inline:'nearest',block:'nearest'});
+  $('nav [aria-current]').scrollIntoView({inline:'center',block:'nearest'});
   $('nav').setAttribute('aria-label',tr('Experiments','实验'));
   $('.language').setAttribute('aria-label',tr('Language','语言'));
-  label($('.facts a'),tr('Download the hand-written Wasm source (.hex)','下载手写的 Wasm 源码（.hex）'));
+  label($('.source'),tr('Download the hand-written Wasm source (.hex)','下载手写的 Wasm 源码（.hex）'));
   range.setAttribute('aria-label',tr('Viewing angle','观看角度'));
 }
 function showPlayback(playing){
@@ -225,6 +98,7 @@ function chooseLanguage(lang){
   updateLanguage();
 }
 for(const button of all('[data-lang]'))button.onclick=()=>chooseLanguage(button.dataset.lang);
+new ResizeObserver(()=>$('nav [aria-current]').scrollIntoView({inline:'center',block:'nearest'})).observe($('nav'));
 localize();
 
 // The unchanged module packed by zero from faces.hex returns packed XYZ points.
@@ -251,7 +125,7 @@ void main(){
   vec2 right=vec2(cos(turn),sin(turn));
   float depth=dot(p.xz,vec2(-right.y,right.x));
   float pitch=.225*sin(2.*turn);
-  float scale=min(size.x/1.36,size.y)*.88;
+  float scale=min(size.x/1.24,size.y)*.92;
   vec2 pos=vec2(dot(right,p.xz),-p.y*cos(pitch)-depth*sin(pitch));
   gl_Position=vec4(pos*scale/size,-(depth*cos(pitch)-p.y*sin(pitch))*.62,1.);
   gl_PointSize=max(2.,1.28*scale/256.);
@@ -304,8 +178,8 @@ function updateLanguage(){
   const nameA=a==='你'?'你 (you)':a;
   const nameB=b==='我'?'我 (me)':b;
   note.textContent=tr(
-    'From the front, '+nameA+'. From the side, '+nameB+'. All '+total+' beads stay fixed. Only your viewpoint changes.',
-    '正面是「'+a+'」，侧面是「'+b+'」。转过 90°，'+total+' 颗珠子始终固定在原位。'
+    'Drag to turn '+nameA+' into '+nameB+'. All '+total+' beads stay in place.',
+    '拖动视角，从「'+a+'」转到「'+b+'」。'+total+' 颗珠子始终留在原位。'
   );
   stage.setAttribute('aria-label',tr('Drag to turn from '+a+' to '+b,'拖动视角，从「'+a+'」转到「'+b+'」'));
   showPlayback(playing);
@@ -325,9 +199,15 @@ function paint(){
   showPosition(angle,Math.round(angle)+'°');
 }
 function resize(){
-  const s=Math.max(1.5,Math.min(2.5,devicePixelRatio));
-  stage.width=stage.clientWidth*s;stage.height=stage.clientHeight*s;
-  gl.viewport(0,0,stage.width,stage.height);gl.uniform2f(view,stage.width,stage.height);paint();
+  const w=stage.clientWidth,h=stage.clientHeight;
+  const s=Math.min(3000/Math.max(w,h),Math.max(1.5,devicePixelRatio));
+  stage.width=w*s;stage.height=h*s;
+  const top=$('header').offsetHeight;
+  const bottom=Math.max($('footer').offsetTop,w>1.5*h?h*.85:0);
+  const height=Math.round((bottom-top)*s);
+  gl.viewport(0,Math.round((h-bottom)*s),stage.width,height);
+  gl.uniform2f(view,stage.width,height);
+  paint();
 }
 // Only the viewpoint changes during playback. The vertex buffer stays fixed.
 function tick(now){
@@ -360,7 +240,9 @@ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 $('form').onsubmit=e=>{e.preventDefault();build();setAngle(0);if(!reduced)start()};
 await document.fonts.ready;
 build();resize();
-new ResizeObserver(resize).observe(stage);
+const layout=new ResizeObserver(resize);
+layout.observe(stage);
+layout.observe($('footer'));
 if(!reduced)start();
 </script>
 </body>

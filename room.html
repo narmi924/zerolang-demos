@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#100f0e">
+<title>The Room — Zerolang Demos</title>
+<link rel="stylesheet" href="stage.css">
+</head>
+<body class="room">
+<canvas role="img"></canvas>
+<header>
+  <a class="brand" aria-label="Zerolang" href="https://github.com/vercel-labs/zerolang">
+    <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+      <path d="M2 8c7 0 8-7 15-4s6 7 6 7M3 15c6 0 8-9 14-6s5 8 5 8M5 21c5 0 7-9 12-7s2 8 2 8"/>
+    </svg>
+    <div><span data-zh="基于">made with</span> zerolang</div>
+  </a>
+  <nav aria-label="Experiments">
+    <a href="index.html" data-zh="钻石">Diamond</a>
+    <a href="encounter.html" data-zh="星系">Galaxies</a>
+    <a href="room.html" aria-current="page" data-zh="暗室">Room</a>
+    <a href="regrow.html" data-zh="再生">Axolotl</a>
+    <a href="zheng.html" data-zh="古筝">Strings</a>
+    <a href="tide.html" data-zh="水波">Waves</a>
+    <a href="faces.html" data-zh="雕塑">Sculpture</a>
+    <a href="resonance.html" data-zh="沙粒">Sand</a>
+  </nav>
+  <div class="language" role="group" aria-label="Language">
+    <button type="button" lang="en" aria-label="English" data-lang="en">EN</button>
+    <button type="button" lang="zh-CN" aria-label="中文" data-lang="zh">中文</button>
+  </div>
+</header>
+<footer>
+  <div class="intro">
+    <h1 data-zh="暗室">The Room</h1>
+    <p data-zh="十秒过完一个白天。拖动画面，让窗影从墙上滑到书桌上。">A day in ten seconds. Drag to move the window’s shadow across the desk.</p>
+  </div>
+  <div class="tools">
+    <div class="pair" role="group" aria-label="Ray tracer">
+      <button class="edition" type="button" aria-pressed="true" data-zh="影棚">Studio</button>
+      <button class="edition" type="button" aria-pressed="false" data-zh="精简">Compact</button>
+    </div>
+    <div class="scrub">
+      <input type="range" id="time" min="360" max="1080" value="436">
+      <output for="time"></output>
+    </div>
+    <button type="button" id="play" aria-pressed="false" aria-label="Play"><svg class="play" width="18" height="18" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M6 3.4 17 10 6 16.6Z"/></svg><svg class="pause" width="18" height="18" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5 4h3v12H5zm7 0h3v12h-3z"/></svg></button>
+    <a class="source" href="room-studio.hex" download><span><b>1,394</b><span data-zh=" 字节核心">-byte core</span></span><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 1v9m-4-4 4 4 4-4M2 11v3h12v-3"/></svg></a>
+  </div>
+</footer>
+
+<script>
+// The two packed .hex files, embedded so the page also works over file://.
+const cores=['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'];
+function room(s){
+  const a=-.413,c=Math.cos(a),b=Math.sin(a);
+  s.set([4.7,1.55,6.7,0, b,0,-c,0, c,0,b,0, 0,-1,0,0]);
+  const count=new Int32Array(s.buffer,112,4);
+  let i=64;
+  const plaster=[.79,.735,.65], side=[.59,.54,.46],white=[.95,.93,.88],bronze=[.075,.036,.017],
+        terra=[.65,.147,.063],oak=[.38,.17,.061],dark=[.19,.068,.021],floor=[.51,.42,.32];
+  function box(x,y,z,dx,dy,dz,rgb){
+    s.set([x,y,z,0,x+dx,y+dy,z+dz,0,...rgb,0],i);i+=12;
+  }
+  // Deep window reveal and five slim muntins
+  box(-.38,0,-.2,.38,4.7,.95,side);
+  box(-.38,0,4.55,.38,4.7,4,side);
+  box(-.38,0,.75,.38,.38,3.8,side);
+  box(-.38,3.66,.75,.38,1,3.8,side);
+  for(const z of [1.70,2.65,3.60])box(-.18,.38,z,.048,3.28,.045,bronze);
+  for(const y of [1.48,2.58])box(-.18,y,.75,.048,.045,3.8,bronze);
+  box(-.35,.355,.69,.48,.052,3.92,plaster);
+  // Walnut writing table
+  box(1.34,.835,1.22,2.08,.09,.87,oak);
+  for(const x of [1.42,3.24])for(const z of [1.30,1.90])box(x,0,z,.093,.835,.093,dark);
+  box(1.41,.7,1.29,1.93,.135,.70,dark);
+  // Chair
+  for(const x of [2.24,2.76])for(const z of [2.02,2.53])box(x,0,z,.052,z>2.4?1.12:.49,.052,dark);
+  box(2.20,.46,2,.66,.072,.61,oak);
+  box(2.195,.925,2.54,.668,.176,.06,oak);
+  // Books on the desk
+  box(1.60,.925,1.48,.55,.07,.345,terra);
+  box(1.625,.995,1.485,.46,.054,.32,plaster);
+  box(1.65,1.049,1.502,.44,.046,.29,bronze);
+  box(1.66,.936,1.50,.49,.044,.33,white);
+  box(2.30,.925,1.47,.41,.008,.45,white);
+  // A brass reading lamp with a vermilion shade
+  box(2.97,.925,1.57,.225,.027,.238,bronze);
+  box(3.055,.952,1.65,.036,.559,.035,[.402,.196,.04]);
+  box(2.84,1.47,1.65,.265,.038,.035,bronze);
+  box(2.732,1.34,1.54,.28,.136,.27,terra);
+  box(2.774,1.476,1.58,.195,.04,.19,terra);
+  box(2.70,1.305,1.51,.34,.035,.33,terra);
+  count[3]=(i-64)*4;
+  // Stair and ochre passage
+  box(3.8,0,-.3,.2,4.7,1.0,terra);
+  box(5.46,0,-.3,.4,4.7,1.0,terra);
+  box(3.8,3.3,-.3,2.06,1.4,1.0,terra);
+  for(let n=0;n<12;n++)box(4,0,.4-.33*n,1.46,.19*(n+1),.33,side);
+  box(-.05,-.32,-4.2,6.65,.32,12,floor);
+  box(-.01,0,-.2,3.81,4.7,.2,plaster);
+  box(5.8,0,-.23,1,4.7,8,terra);
+  box(0,4.5,-.2,7,.28,9,side);
+  box(3.78,0,-4,.22,2.6,4,terra);
+  box(3.78,2.59,-1.6,.22,2.1,1.6,terra);
+  box(3.78,4.3,-4,.22,.28,2.4,terra);
+  box(3.88,2.6,-2.9,.06,1.72,.05,bronze);
+  box(5.46,0,-4,.24,4.7,4,terra);
+  box(3.8,0,-4.2,2,5.7,.2,plaster);
+  count[1]=(i-64)*4;
+  for(let n=0;n<12;n++)box(4,.19*(n+1)-.034,.395-.33*n,1.46,.035,.341,plaster);
+  // Oak floorboards
+  for(let n=0;n<16;n++)box(n*.39,.0001,-.01,.39,.004,7.9,
+    n%3===0?[.47,.355,.247]:n%3===1?[.57,.42,.31]:floor);
+  box(-2,-3,-5,.1,10,14,[34,33,31]);
+  count[0]=(i-64)*4;
+  s.set([0,2,2.65,0],40);
+  for(let j=0;j<12;j++)s.set([.002,.93+1.1*(j%3),1.225+.95*Math.floor(j/3),0],2048+4*j);
+  for(let j=0;j<16;j++){
+    const a=j*2.4,r=.013*Math.sqrt((j%4+.5)/4);
+    s.set([0,r*Math.sin(a),r*Math.cos(a),0],2304+4*j);
+  }
+}
+function sunlight(s,t,high,samples){
+  new Int32Array(s.buffer)[30]=16*samples;
+  const h=.088+.835*Math.sin(Math.PI*t),z=1.81-2.23*t,k=1/Math.hypot(1,h,z);
+  s.set([-k,h*k,z*k,0],16);
+  // The compact renderer uses a fixed exposure. Studio compresses the highlights.
+  s.set(high ? [9.2,2.48+3.75*h,.37+3.92*h,0, .405,.44,.485,0]
+             : [2,.67+.88*h,.18+.85*h,0, .24,.24,.235,0],20);
+}
+</script>
+<script src="room.js"></script>
+</body>
+</html>

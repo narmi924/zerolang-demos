@@ -68,7 +68,9 @@ p{margin:0;font-size:clamp(15px,1.1vw,18px);line-height:1.6;max-width:46ch;text-
     <div><span data-zh="基于">made with</span> zerolang</div>
   </a>
   <nav aria-label="Experiments">
-    <a href="index.html" data-zh="星系">Galaxies</a>
+    <a href="index.html" data-zh="钻石">Diamond</a>
+    <a href="encounter.html" data-zh="星系">Galaxies</a>
+    <a href="room.html" data-zh="暗室">Room</a>
     <a href="regrow.html" aria-current="page" data-zh="再生">Axolotl</a>
     <a href="zheng.html" data-zh="古筝">Strings</a>
     <a href="tide.html" data-zh="水波">Waves</a>
@@ -111,6 +113,7 @@ function localize(){
   for(const item of all('[data-zh]')){item.dataset.en??=item.textContent;item.textContent=tr(item.dataset.en,item.dataset.zh)}
   for(const button of all('[data-lang]'))button.setAttribute('aria-pressed',button.dataset.lang===lang);
   for(const link of all('nav a'))link.hash=lang;
+  $('nav [aria-current]').scrollIntoView({inline:'nearest',block:'nearest'});
   stage.setAttribute('aria-label',tr('A pond with axolotls made of living cells. Drag to cut, tap the water to plant.','水塘里由活细胞组成的六角恐龙。拖动来切，点水面来种。'));
   $('.source').title=tr('Download the Wasm source (.hex)','下载 Wasm 源码（.hex）');
   updatePlay();

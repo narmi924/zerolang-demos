@@ -1,0 +1,56 @@
+; The Room / compact. Camera and hard sunlight through a set of axis-aligned solids.
+; c(x,y,focal,slot) traces the camera ray. p(slot) returns lit RGBA for the current sun.
+; Camera at 0..63, sun and sky at 64..111, scene and shadow byte counts at 112/116.
+; Solids at 256: lower xyz, upper xyz, linear albedo. Each vector takes 16 bytes.
+; Normal and albedo scratch at 128 and 144. Cached surface records start at 65536.
+0000: 00 61 73 6d 01 00 00 00
+0008: 01 14 03 60 03 7b 7b 7f 01 7d 60 04 7d 7d 7d 7f 00 60 01 7f 01 7f
+001e: 03 04 03 00 01 02
+0024: 05 06 01 01 c1 01 c1 01
+002c: 07 0d 03 01 6d 02 00 01 63 00 01 01 70 00 02
+003b: 0a c2 04 03
+003f: ef 01 03 01 7f 03 7d 06 7b
+0048: 43 00 00 80 3f fd 13 22 0c 20 01 fd e7 01 21 07 ; reciprocal direction
+0058: 43 00 00 80 7f 21 04
+005f: 02 40 03 40
+0063: 20 03 41 80 30 4f 0d 01                          ; 128 solids at most
+006b: 20 03 20 02 41 04 71 28 02 70 4f 0d 01
+0078: 20 03 fd 00 04 80 02 20 00 fd e5 01 20 07 fd e6 01 21 08
+008b: 20 03 fd 00 04 90 02 20 00 fd e5 01 20 07 fd e6 01 21 09
+009e: 20 08 20 09 fd e8 01 22 0a fd 1f 00                ; latest of three entries
+00aa: 20 0a fd 1f 01 97 20 0a fd 1f 02 97 22 05
+00b8: 20 04 5d 20 05 43 00 00 00 00 5e 71 04 40
+00c6: 20 08 20 09 fd e9 01 22 0b fd 1f 00                ; earliest exit
+00d2: 20 0b fd 1f 01 96 20 0b fd 1f 02 96 20 05 5e 04 40
+00e3: 20 02 04 40 43 00 00 00 00 0f 0b                  ; any blocker ends the shadow ray
+00ee: 20 05 21 04
+00f2: 41 00 20 0c 20 0c fd e1 01 20 08 20 09 fd 44 fd 52
+0103: 20 0a 20 05 fd 13 fd 41 fd 4e fd 0b 04 80 01       ; outward normal
+0112: 41 00 20 03 fd 00 04 a0 02 fd 0b 04 90 01
+0120: 0b 0b 20 03 41 30 6a 21 03 0c 00 0b 0b 20 04 0b
+0130: 97 01 02 01 7f 02 7b
+0137: 20 03 41 ff ff 0f 71 41 30 6c 21 04                ; 262144 cached pixels
+0143: 41 00 fd 00 04 00 21 05
+014b: 41 00 fd 00 04 10 20 02 fd 13 fd e6 01
+0158: 41 00 fd 00 04 20 20 00 fd 13 fd e6 01 fd e4 01
+0168: 41 00 fd 00 04 30 20 01 fd 13 fd e6 01 fd e4 01 21 06
+017a: 20 04 20 05 20 06 20 05 20 06 41 00 10 00 fd 13 fd e6 01 fd e4 01
+0190: 41 00 fd 00 04 80 01 43 6f 12 83 3a fd 13 fd e6 01 fd e4 01
+01a4: fd 0b 04 80 80 04
+01aa: 20 04 41 00 fd 00 04 80 01 fd 0b 04 90 80 04
+01b9: 20 04 41 00 fd 00 04 90 01 fd 0b 04 a0 80 04 0b
+01c9: b5 01 03 01 7f 05 7b 01 7d
+01d2: 20 00 41 ff ff 0f 71 41 30 6c 22 01
+01de: fd 00 04 80 80 04 21 02
+01e6: 20 01 fd 00 04 90 80 04 21 03
+01f0: 20 01 fd 00 04 a0 80 04 21 04
+01fa: 41 00 fd 00 04 60 21 06                           ; sky
+0202: 41 00 fd 00 04 40 22 05 20 03 fd e6 01 22 03 fd 1f 00
+0214: 20 03 fd 1f 01 92 20 03 fd 1f 02 92 22 07
+0222: 43 00 00 00 00 5e 04 40
+022a: 20 02 20 05 41 04 10 00 43 00 00 00 00 5e 04 40
+023a: 20 06 41 00 fd 00 04 50 20 07 fd 13 fd e6 01 fd e4 01 21 06
+024e: 0b 0b
+0250: 20 04 20 06 fd e6 01 fd e3 01 43 00 00 7f 43 fd 13 fd e6 01 fd f8 01 21 03
+0269: 20 03 20 03 fd 86 01 22 03 20 03 fd 66 fd 1b 00
+0279: 41 80 80 80 78 72 0b

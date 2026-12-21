@@ -1,0 +1,100 @@
+; Fire. Light through a cut diamond and onto the paper under it, one ray and one wavelength at a time.
+; p(slot byte, x, y) -> RGB traces four wavelengths from the eye. l(k) sends one ray of sunlight.
+; One world unit is one cell of the paper: 512 by 512 cells, four wavelengths each, at 0x10000.
+; 0 right, 16 down, 32 eye, 48 steps and 64 spread of the sunlight, 80 the sun. By wavelength in
+; their last lanes: 12 index going in, 76 going out. 96 keep, 100 stone or none, 104 bounces,
+; 112 what a ray of sunlight adds. Rows by wavelength: 128 a nudge on the paper, 192 forward, 256 colour.
+; 1024 facets in fours: x, y, z, distance. The first four are blank. 2048 lamps. 3072 facet normals.
+00 61 73 6d 01 00 00 00
+01 20 05
+60 02 7b 7f 01 7b
+60 02 7b 7b 01 7d
+60 04 7b 7b 7f 7d 01 7d
+60 03 7f 7d 7d 01 7f
+60 01 7f 00
+03 06 05 00 01 02 03 04
+05 06 01 01 80 02 80 02
+07 0d 03 01 6d 02 00 01 70 00 03 01 6c 00 04
+0a b1 07 05
+; @facets (v, i). One vector against four normals.
+41 00
+20 00 fd 1f 00 fd 13 20 01 41 ff 0f 71 22 01 fd 00 04 80 08 fd e6 01
+20 00 fd 1f 01 fd 13 20 01 fd 00 04 90 08 fd e6 01 fd e4 01
+20 00 fd 1f 02 fd 13 20 01 fd 00 04 a0 08 fd e6 01 fd e4 01 0b
+; @dot. Ignore lane 3.
+1a 00
+20 00 20 01 fd e6 01 22 00 fd 1f 00 20 00 fd 1f 01 92
+20 00 fd 1f 02 92 0b
+; @trace (from, towards, wavelength, gain) -> light. The first step looks backwards for the way in.
+ee 04 03 02 7f 0a 7d 09 7b
+43 00 00 80 3f 21 07                                        ; all of the light
+20 02 41 30 71 22 02 2a 02 0c 21 06                         ; index going in
+02 40 03 40
+20 04 41 00 28 02 68 4b 0d 01                               ; bounces
+43 00 3c 1c 46 fd 13 22 10 fd e1 01 21 11                   ; nearest ahead, nearest behind
+41 00 28 02 64 04 40                                        ; is there a stone
+41 00 21 05 03 40
+20 01 20 05 10 00 22 13 20 18 fd 44 21 15                   ; facets ahead
+20 05 fd 00 04 b0 08 20 00 20 05 10 00 fd e5 01
+20 13 fd e7 01 21 14                                        ; how far
+20 11 20 14 20 15 fd 50 fd eb 01 21 11
+20 15 20 14 20 10 fd 43 fd 4e 21 15
+20 14 20 10 20 15 fd 52 21 10
+20 05 fd 11 20 12 20 15 fd 52 21 12
+20 05 41 c0 00 6a 22 05 41 80 08 49 0d 00 0b 0b
+41 00 20 12 fd 0b 04 c0 02                                  ; the nearest of the four
+20 10 fd 1f 00 20 10 fd 1f 01 96
+20 10 fd 1f 02 20 10 fd 1f 03 96 96 22 09
+fd 13 20 10 fd 41 fd a4 01 68 22 05 41 04 74
+20 05 41 02 74 28 02 c0 02 6a 41 ff 07 71
+fd 00 04 80 18 21 16                                        ; its normal
+20 00 20 01 20 09 fd 13 fd e6 01 fd e4 01 21 00             ; go there
+20 01 20 16 10 01
+20 11 20 09 fd 13 fd 43 fd a3 01 b2 94 22 0a                ; cosine, nothing if it missed
+20 06 94 22 0b 20 0b 94 43 00 00 80 3f 92
+20 06 20 06 94 93 43 08 e5 3c 1e 97 91 21 0c                ; Snell, clamped for total reflection
+20 0b 20 0c 93 20 0b 20 0c 92 95 22 0d 20 0d 94             ; Fresnel
+20 06 20 0c 94 22 0e 20 0a 93 20 0e 20 0a 92 95 22 0d 20 0d 94
+92 43 00 00 00 3f 94 21 0d
+20 01 20 06 fd 13 fd e6 01
+20 16 20 0c 20 0b 93 fd 13 fd e6 01 fd e4 01 21 17          ; through
+20 01 20 16 20 0a 20 0a 92 fd 13 fd e6 01 fd e5 01 21 01    ; back
+20 07 20 07 20 0d 94 22 07 93 21 0e                         ; share the light out
+20 04 45 04 40                                              ; on the way in the mirrored part leaves
+20 17 20 01 fd e1 01 21 17 fd e1 01 21 01
+20 0e 20 07 21 0e 21 07 0b
+20 17 41 80 08 10 00 41 00 fd 00 04 b0 10 fd e4 01          ; lamps
+20 18 fd e9 01 22 15 20 15 10 01
+20 0e 94 20 08 92 21 08
+20 17 fd 1f 01 20 0f 5d 04 40                               ; down to the paper
+20 00 20 17 20 00 fd 1f 01 20 17 fd 1f 01 95 fd 13 fd e6 01 fd e5 01
+20 02 fd 00 04 80 01 fd e4 01 43 00 80 ff 43 fd 13 fd e8 01 fd f9 01 22 15
+fd 1b 00 41 04 74 20 15 fd 1b 02 41 0d 74 6a 20 02 41 02 76 6a 41 ff ff ff 01 71 22 05
+20 05 2a 02 80 80 04 22 0b 20 0e 20 03 94 92 38 02 80 80 04 ; light it
+20 08 20 0b 20 0e 94 92 21 08                               ; see it
+0b
+20 02 2a 02 4c 21 06                                     ; index going out
+20 07 43 0a d7 23 3c 5d 0d 01                               ; too faint to follow
+20 04 41 01 6a 22 04 41 21 49 0d 00 0b 0b
+20 08 0b
+; @p
+af 01 02 01 7f 02 7b
+03 40
+41 00 fd 00 04 20
+20 01 fd 13 41 00 fd 00 04 00 fd e6 01
+20 02 fd 13 41 00 fd 00 04 10 fd e6 01 fd e4 01
+20 03 fd 00 04 c0 01 fd e4 01 22 04
+20 04 20 04 10 01 91 fd 13 fd e7 01
+20 03 43 00 00 00 00 10 02
+fd 13 20 03 fd 00 04 80 02 fd e6 01 20 05 fd e4 01 21 05
+20 03 41 10 6a 22 03 41 c0 00 49 0d 00 0b
+20 00 41 f0 ff ff 03 71 22 00
+20 00 fd 00 04 80 80 80 04 41 00 fd 09 02 60 fd e6 01       ; blend with the frames before
+20 05 fd e4 01 22 05 fd 0b 04 80 80 80 04
+20 05 fd e3 01 fd f9 01 22 05 20 05 fd 86 01 22 05 20 05 fd 66 fd 1b 00 0b
+; @l
+31 00
+20 00 fd 11 41 00 fd 00 04 30 fd b5 01 fd fa 01
+41 00 fd 00 04 40 fd e6 01
+41 00 fd 00 04 50
+20 00 41 03 71 41 04 74 41 00 2a 02 70 10 02 1a 0b

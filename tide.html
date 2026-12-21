@@ -3,136 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#fafaf9">
+<meta name="theme-color" content="#deddd9">
 <title>Tide — Zerolang Demos</title>
-<style>
-*{box-sizing:border-box}
-:root{
-  color-scheme:light;
-  --paper:#fafaf9;--ink:#1c1b19;--soft:#5c5a56;--rule:#cfceca;--accent:#af3926;
-  --serif:Georgia,"Times New Roman","Songti SC","Noto Serif CJK SC",SimSun,serif;
-}
-body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
-button,input,a{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0;border-radius:0}
-button{min-height:42px;touch-action:manipulation}
-a{display:inline-flex;align-items:center;text-decoration:none}
-button:hover,a:hover{color:var(--accent)}
-:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
-button:disabled{opacity:.38;cursor:default}
-svg{display:block;flex-shrink:0}
-body>header,main{width:min(90%,1560px);margin-inline:auto}
-header,nav,.brand,.language,.transport,.tools,form,.facts{display:flex;align-items:center}
-header{justify-content:space-between;min-height:clamp(68px,10vh,100px);border-bottom:1px solid var(--rule);gap:24px}
-.brand{gap:9px;font-size:17px;font-weight:600;line-height:1;letter-spacing:-.035em}
-.brand svg{color:var(--accent)}
-.brand span{font-weight:400;color:var(--soft);letter-spacing:-.015em}
-nav{align-self:stretch;gap:clamp(14px,1.9vw,32px);margin-left:auto}
-nav a{position:relative;font-size:14px;color:var(--soft)}
-nav a[aria-current]{color:var(--ink)}
-nav a[aria-current]::after{content:"";position:absolute;bottom:-1px;inset-inline:0;height:2px;background:var(--accent)}
-.language{flex:none;white-space:nowrap;gap:13px;color:var(--soft);font-size:13px;line-height:1.25;margin-left:1vw}
-.language::before{content:"";height:15px;width:1px;background:var(--rule);margin-right:clamp(6px,1vw,24px)}
-.language button[aria-pressed=true]{color:var(--ink);font-weight:600}
-main{
-  min-height:calc(100svh - clamp(68px,10vh,100px));
-  display:grid;align-content:center;align-items:start;
-  grid-template-columns:clamp(244px,22vw,332px) minmax(0,1fr);
-  grid-template-areas:"intro art" "form art" "facts controls";
-  grid-template-rows:auto auto auto;column-gap:clamp(38px,5.6vw,110px);
-  padding:5vh 0 7vh;
-}
-.intro{grid-area:intro;align-self:end}
-h1{font:400 clamp(62px,6.5vw,100px)/1.04 var(--serif);letter-spacing:-.065em;margin:0 0 22px -.045em}
-:lang(zh-CN) h1{font-family:"STKaiti",KaiTi,"Songti SC",SimSun,serif;letter-spacing:.07em;font-size:clamp(50px,5.5vw,82px)}
-p{margin:0}
-#note{font-size:clamp(15px,1.13vw,18px);line-height:1.65;max-width:32ch;color:var(--soft);text-wrap:pretty}
-:lang(zh-CN) #note{line-height:1.9}
-form{grid-area:form;gap:18px;align-items:flex-end;padding-top:clamp(25px,5.2vh,64px);padding-bottom:20px}
-label{flex:1;min-width:0;font-size:13px;color:var(--soft)}
-input[type=text]{display:block;cursor:text;font:24px/1.4 var(--serif);letter-spacing:.03em;color:var(--ink);border-bottom:1px solid var(--rule);height:46px;width:100%;min-width:0}
-input[type=text]:focus{border-color:var(--accent)}
-.duet input[type=text]{font:28px/1.4 "STKaiti",KaiTi,var(--serif)}
-form button{background:var(--accent);color:var(--paper);padding:0 19px;border-radius:3px;font-size:14px;font-weight:600;height:44px;white-space:nowrap}
-form button:hover{background:var(--ink);color:var(--paper)}
-.art{grid-area:art;align-self:center;position:relative;min-width:0}
-canvas{display:block;width:100%}
-.tide canvas{aspect-ratio:16/9}
-.duet canvas{height:clamp(370px,min(62svh,43vw),790px);touch-action:none;cursor:grab}
-.duet canvas:active{cursor:grabbing}
-.facts,.tools{margin-top:24px;border-top:1px solid var(--rule);min-height:64px;padding-top:14px}
-.facts{grid-area:facts;align-self:start;justify-content:space-between;color:var(--soft);font-size:13px;gap:8px}
-.facts a{font-size:15px;color:var(--ink);gap:10px;min-height:38px}
-.facts a:hover{color:var(--accent)}
-.tools{grid-area:controls;gap:18px}
-.transport{gap:18px}
-.transport button{display:flex;align-items:center;justify-content:center;gap:8px;font-size:14px;white-space:nowrap}
-#play{width:42px;border:1px solid var(--rule);border-radius:50%}
-#play:hover{border-color:var(--accent)}
-#play[aria-pressed=true] .play,#play[aria-pressed=false] .pause{display:none}
-#play[data-back=true] .play{transform:scaleX(-1)}
-input[type=range]{flex:1 1 60px;min-width:28px;appearance:none;height:40px;margin:0;cursor:ew-resize;--at:0%;background:linear-gradient(to right,var(--accent) var(--at),var(--rule) var(--at)) center/100% 2px no-repeat}
-input[type=range]::-webkit-slider-thumb{appearance:none;width:12px;height:12px;border-radius:50%;background:var(--accent)}
-input[type=range]::-moz-range-thumb{border:none;width:12px;height:12px;border-radius:50%;background:var(--accent)}
-output{white-space:nowrap;text-align:right;font:inherit;min-width:6.1em}
-.angle{color:var(--soft);font-size:13px}
-#result{color:var(--accent);font-size:14px;margin-top:14px;line-height:1.55}
-#result:empty{margin:0}
-@media(min-width:901px){
-  .tide main{grid-template-columns:clamp(244px,22vw,332px) minmax(0, 117svh);justify-content:space-between}
-  #result{position:absolute;max-width:clamp(244px,22vw,332px)}
-  .intro{position:relative}
-  .tide form{padding-top:clamp(68px,9vh,100px)}
-}
-@media(max-width:900px){
-  body>header,main{width:min(91%,740px)}
-  header{gap:18px;min-height:66px}
-  main{grid-template-columns:minmax(0,1fr);grid-template-areas:"intro" "art" "controls" "form" "facts";align-content:start;padding:clamp(22px,4.5svh,46px) 0 24px}
-  .intro{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:0 32px;margin-bottom:25px}
-  h1,:lang(zh-CN) h1{font-size:52px;margin:0}
-  #note{max-width:46ch;font-size:15px}
-  #result{grid-column:1/-1;min-height:1.55em}
-  #result,#result:empty{margin:6px 0 -12px}
-  .tools{margin-top:12px;min-height:50px;border:0;padding-top:0;gap:14px}
-  .duet canvas{height:clamp(255px,min(48svh,75vw),520px)}
-  form{padding:24px 0 6px;width:100%;gap:16px}
-  .facts{padding-top:8px;min-height:42px;margin-top:22px}
-  .brand div{display:none}
-}
-@media(max-width:560px){
-  header{min-height:60px;gap:12px}
-  .brand{font-size:15px;gap:5px}
-  .brand svg{width:20px}
-  nav{gap:16px;min-width:0;overflow-x:auto;scrollbar-width:none;mask-image:linear-gradient(90deg,#000 86%,#0000)}
-  nav::after{content:"";flex:0 0 9%}
-  nav a,.language{font-size:13px}
-  nav a{flex:none}
-  .language{gap:9px;margin:0}
-  .language::before{display:none}
-  .intro{display:block;margin-bottom:19px}
-  h1,:lang(zh-CN) h1{font-size:46px;margin-bottom:8px}
-  #note,:lang(zh-CN) #note{font-size:14px;line-height:1.56}
-  .tools,.transport{gap:12px}
-  .transport button{font-size:13px;gap:6px}
-  output{font-size:13px}
-  #play{min-height:38px;width:38px}
-  .duet .angle{display:none}
-  form{padding-top:18px}
-  input[type=text]{font-size:21px}
-}
-@media(max-width:560px){.brand div{display:none}}
-@media(max-width:365px){.transport button:not(#play) svg{display:none}nav{gap:10px}.language{gap:6px}.tools{gap:8px}}
-</style>
+<link rel="stylesheet" href="stage.css">
 </head>
 <body>
+<canvas width="1536" height="864" role="img"></canvas>
 <header>
-  <a class="brand" href="https://github.com/vercel-labs/zerolang">
+  <a class="brand" aria-label="Zerolang" href="https://github.com/vercel-labs/zerolang">
     <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
       <path d="M2 8c7 0 8-7 15-4s6 7 6 7M3 15c6 0 8-9 14-6s5 8 5 8M5 21c5 0 7-9 12-7s2 8 2 8"/>
     </svg>
     <div><span data-zh="基于">made with</span> zerolang</div>
   </a>
   <nav aria-label="Experiments">
-    <a href="index.html" data-zh="星系">Galaxies</a>
+    <a href="index.html" data-zh="钻石">Diamond</a>
+    <a href="encounter.html" data-zh="星系">Galaxies</a>
+    <a href="room.html" data-zh="暗室">Room</a>
     <a href="regrow.html" data-zh="再生">Axolotl</a>
     <a href="zheng.html" data-zh="古筝">Strings</a>
     <a href="tide.html" aria-current="page" data-zh="水波">Waves</a>
@@ -144,40 +31,29 @@ output{white-space:nowrap;text-align:right;font:inherit;min-width:6.1em}
     <button type="button" lang="zh-CN" aria-label="中文" data-lang="zh">中文</button>
   </div>
 </header>
-<main>
+<footer>
   <div class="intro">
     <h1 data-zh="逆潮">Tide</h1>
-    <p id="note" data-zh="没录回放。只靠最后两步的水波，就能把字一笔不差地算回来。">No frames are recorded. The last two wave states are enough to bring back every letter.</p>
     <p id="result" role="status"></p>
-  </div>
-  <div class="art">
-    <canvas width="1536" height="864" role="img"></canvas>
+    <p id="note" data-zh="等字散开，再按「倒流」。只靠最后两步水波，每一笔都能回来。">Let the letters dissolve, then press Reverse. Two wave states bring back every letter.</p>
   </div>
   <div class="tools">
-    <div class="transport">
-      <button type="button" id="play" aria-pressed="false" aria-label="Play"><svg class="play" width="18" height="18" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M6 3.4 17 10 6 16.6Z"/></svg><svg class="pause" width="18" height="18" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5 4h3v12H5zm7 0h3v12h-3z"/></svg></button>
-      <button type="button" id="flip">
+    <form autocomplete="off">
+      <label><span class="sr" data-zh="写几个字">Your text</span><input type="text" value="TIME" required maxlength="6" spellcheck="false"></label>
+      <button data-zh="换字">Set text</button>
+    </form>
+    <button type="button" id="flip">
         <svg width="17" height="17" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M3 8a7 7 0 1 1 1.1 6M3 3v5h5"/></svg>
         <span>Reverse</span>
       </button>
+    <div class="scrub">
+      <input type="range" min="0" max="1200" value="0" aria-label="Simulation step">
+      <output>0 / 1,200</output>
     </div>
-    <input type="range" min="0" max="1200" value="0" aria-label="Simulation step">
-    <output>0 / 1,200</output>
+    <button type="button" id="play" aria-pressed="false" aria-label="Play"><svg class="play" width="18" height="18" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M6 3.4 17 10 6 16.6Z"/></svg><svg class="pause" width="18" height="18" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5 4h3v12H5zm7 0h3v12h-3z"/></svg></button>
+    <a class="source" href="tide.hex" download><span><b>168</b><span data-zh=" 字节核心">-byte core</span></span><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 1v9m-4-4 4 4 4-4M2 11v3h12v-3"/></svg></a>
   </div>
-  <form autocomplete="off">
-    <label><span data-zh="写几个字">Your text</span>
-      <input type="text" value="TIME" required maxlength="6" spellcheck="false">
-    </label>
-    <button data-zh="换字">Set text</button>
-  </form>
-  <div class="facts">
-    <span data-zh="Wasm 核心">Wasm core</span>
-    <a href="tide.hex" download>
-      <span data-zh="168 字节">168 bytes</span>
-      <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 1v9m-4-4 4 4 4-4M2 11v3h12v-3"/></svg>
-    </a>
-  </div>
-</main>
+</footer>
 <script type="module">
 const $=s=>document.querySelector(s);
 const all=s=>document.querySelectorAll(s);
@@ -203,10 +79,10 @@ function localize(){
   }
   for(const button of all('[data-lang]'))button.setAttribute('aria-pressed',button.dataset.lang===lang);
   for(const link of all('nav a'))link.hash=lang;
-  $('nav [aria-current]').scrollIntoView({inline:'nearest',block:'nearest'});
+  $('nav [aria-current]').scrollIntoView({inline:'center',block:'nearest'});
   $('nav').setAttribute('aria-label',tr('Experiments','实验'));
   $('.language').setAttribute('aria-label',tr('Language','语言'));
-  label($('.facts a'),tr('Download the hand-written Wasm source (.hex)','下载手写的 Wasm 源码（.hex）'));
+  label($('.source'),tr('Download the hand-written Wasm source (.hex)','下载手写的 Wasm 源码（.hex）'));
   range.setAttribute('aria-label',tr('Simulation step','模拟步数'));
 }
 function showPlayback(playing){
@@ -226,6 +102,7 @@ function chooseLanguage(lang){
   updateLanguage();
 }
 for(const button of all('[data-lang]'))button.onclick=()=>chooseLanguage(button.dataset.lang);
+new ResizeObserver(()=>$('nav [aria-current]').scrollIntoView({inline:'center',block:'nearest'})).observe($('nav'));
 localize();
 
 // Unchanged 168-byte module packed from tide.hex. The host supplies the initial
@@ -258,18 +135,31 @@ void main(){
 shader(gl.FRAGMENT_SHADER,`#version 300 es
 precision highp float;
 uniform highp sampler2D field;
+uniform vec2 span;
+uniform vec2 bounds;
+uniform bool portrait;
 in vec2 uv;
 out vec4 color;
 float h(vec2 q){return texture(field,q).r/1044480.;}
 void main(){
   vec2 dx=vec2(1./512.,0.),dy=vec2(0.,1./288.);
-  float z=h(uv);
-  vec2 g=vec2(h(uv+dx)-h(uv-dx), h(uv+dy)-h(uv-dy));
+  // Keep square wave cells and let the water settle near the controls.
+  vec2 q=(uv-vec2(.5,(bounds.x+bounds.y)*.5))*span+.5;
+  if(portrait){
+    q=vec2(1.-q.y,q.x);
+    dx=vec2(0.,1./288.);
+    dy=vec2(-1./512.,0.);
+  }
+  vec2 edge=1.-smoothstep(vec2(.415),vec2(.5),abs(q-.5));
+  float v=(uv.y-bounds.x)/(bounds.y-bounds.x);
+  float weight=edge.x*edge.y*smoothstep(-.04,.15,v)*(1.-smoothstep(.85,1.04,v));
+  float z=h(q)*weight;
+  vec2 g=vec2(h(q+dx)-h(q-dx), h(q+dy)-h(q-dy))*weight;
   vec3 n=normalize(vec3(g*4.5,1.));
-  vec3 r=reflect(normalize(vec3((uv-.5)*vec2(.85,.62),-1.)),n);
+  vec3 r=reflect(normalize(vec3((uv-.5)*vec2(.71,.48),-1.)),n);
   // Dark ink under a silver surface. Broad reflected light breaks along the ripples.
   float slope=r.y-.32*r.x;
-  float sky=.86-.15*slope-.69*smoothstep(.32,.71,abs(slope));
+  float sky=.88-.13*slope-.71*smoothstep(.38,.71,abs(slope));
   float glint=pow(max(0.,dot(r,normalize(vec3(-.68,-.63,.42)))),15.);
   float strip=1.-smoothstep(.013,.17,abs(r.x+.38*r.y-.67));
   float ink=smoothstep(.035,.85,abs(z));
@@ -285,14 +175,33 @@ for(const p of [gl.TEXTURE_MAG_FILTER,gl.TEXTURE_MIN_FILTER])gl.texParameteri(gl
 for(const p of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,p,gl.CLAMP_TO_EDGE);
 gl.texStorage2D(gl.TEXTURE_2D,1,gl.R32F,W,H);
 const display=new Float32Array(N);
+const span=gl.getUniformLocation(program,'span');
+const bounds=gl.getUniformLocation(program,'bounds');
+const orientation=gl.getUniformLocation(program,'portrait');
+let portrait;
+function resize(){
+  const w=canvas.clientWidth,h=canvas.clientHeight;
+  const s=Math.min(devicePixelRatio,2400/Math.max(w,h));
+  canvas.width=w*s;canvas.height=h*s;
+  gl.viewport(0,0,canvas.width,canvas.height);
+  const cols=portrait?H:W,rows=portrait?W:H;
+  const top=$('header').offsetHeight,bottom=$('footer').offsetTop;
+  const unit=Math.min(w/cols,(portrait?1.9:1.5)*(bottom-top)/rows);
+  gl.uniform2f(bounds,top/h,bottom/h);
+  gl.uniform2f(span,w/(cols*unit),h/(rows*unit));
+  gl.uniform1i(orientation,portrait);
+  draw();
+}
 let word, t=0, dir=1, playing=false, last=0, fraction=0, frame;
 function mask(){
   const c=document.createElement('canvas'); c.width=W; c.height=H;
   const ctx=c.getContext('2d');
   ctx.font='168px Georgia, STXingkai, KaiTi, STKaiti, serif';
   const m=ctx.measureText(word);
-  const scale=Math.min(1,410/m.width);
-  ctx.translate(W/2,H/2);ctx.scale(scale,scale);
+  const scale=Math.min(1,(portrait?230:410)/m.width);
+  ctx.translate(W/2,H/2);
+  if(portrait)ctx.rotate(Math.PI/2);
+  ctx.scale(scale,scale);
   ctx.filter='blur(0.8px)';
   ctx.fillText(word,-m.width/2,(m.actualBoundingBoxAscent-m.actualBoundingBoxDescent)/2);
   return ctx.getImageData(0,0,W,H).data;
@@ -316,12 +225,14 @@ function report(){
 }
 function seed(){
   stop();
+  // Orient the field only when setting new text, never while reversing a wave.
+  portrait=canvas.clientHeight>canvas.clientWidth;
   word=input.value.trim()||tr('TIME','时间');
   input.value=word;
   canvas.setAttribute('aria-label',tr('Waves spelling '+word,'水波中的文字「'+word+'」'));
   const alpha=mask();
   for(let i=0;i<N;i++)planes[0][i]=planes[1][i]=alpha[4*i+3]*4096;
-  t=0;dir=1;errors=null;report();draw();
+  t=0;dir=1;errors=null;report();resize();
 }
 function seek(target){
   while(t<target){step(t&1);t++;}
@@ -366,11 +277,27 @@ function updateLanguage(){
 play.onclick=()=>{if(playing){stop();draw()}else start()};
 flip.onclick=()=>{dir=-dir;start();draw()};
 range.oninput=()=>{stop();dir=1;seek(+range.value)};
+let drag;
+canvas.onpointerdown=e=>{
+  if(!e.isPrimary||e.button!==0)return;
+  canvas.setPointerCapture(e.pointerId);
+  drag={x:e.clientX,t};
+  stop();draw();
+};
+canvas.onpointermove=e=>{
+  if(!canvas.hasPointerCapture(e.pointerId)||!drag)return;
+  const next=drag.t+Math.round(limit*(e.clientX-drag.x)/canvas.clientWidth);
+  seek(Math.max(0,Math.min(limit,next)));
+};
+canvas.onlostpointercapture=()=>{drag=null};
 input.onfocus=()=>{stop();draw()};
 $('form').onsubmit=e=>{e.preventDefault();seed();start(650)};
 await document.fonts.ready;
 input.value=tr('TIME','时间');
 seed();
+const layout=new ResizeObserver(resize);
+layout.observe(canvas);
+layout.observe($('footer'));
 start(650);
 </script>
 </body>

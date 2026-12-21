@@ -2,20 +2,44 @@
 
 <p align="center"><a href="README.md">English</a> &nbsp; 中文</p>
 
+[Zerolang](https://github.com/vercel-labs/zerolang) 是 [Chris Tate](https://github.com/ctate) 在 Vercel Labs 发起的研究项目，让 AI 智能体直接写机器码，运行前先由工具逐字节验证。这里是一个爱好者用它做的八个浏览器实验，并非官方项目。
+
 <p align="center">
-  <img src="how-zerolang-works.zh-CN.svg" width="100%" alt="Zerolang 的工作原理。智能体写下十六进制字节，zero 解码两遍，再证明循环都会结束、内存不会越界。第一稿在 01ac 处被拒，智能体给两层循环都加上上限后通过，同样的 434 个字节跑出了星系模拟。">
+  <img src="how-zerolang-works.zh-CN.svg" width="100%" alt="Zerolang 的工作原理。智能体写下十六进制字节，zero 解码两遍，再证明循环都会结束、内存不会越界。火彩有一稿在 00e6 处被拒，智能体给循环定好上限后通过，同样的 1,021 个字节跑出了一颗钻石。">
 </p>
 
-[Zerolang](https://github.com/vercel-labs/zerolang) 是 Vercel Labs 的研究项目，作者是 [Chris Tate](https://github.com/ctate)，它是一套让智能体直接写机器码的工具链。这里是用它做出来的一组独立作品。每个 Wasm 核心都由 AI 智能体逐字节写成十六进制，并通过了 `zero validate-wasm` 和 `zero verify-wasm-leaf`。上图重放的是制作「相遇」时真实发生的一次拒绝。浏览器负责交互和渲染。
+上图重放的是制作「火彩」时真实发生的一次拒绝。八个实验的 Wasm 核心都由 AI 智能体直接写成十六进制，并通过了 `zero validate-wasm` 和 `zero verify-wasm-leaf` 验证。
+
+## 火彩
+
+一颗钻石在纸上慢慢打滚。光在里面只反弹一次，它几乎是块黑石头，反弹到 32 次，就亮成了钻石。纸上的小彩虹是阳光穿过石头后落下来的。换成玻璃，看看火彩还剩多少。
+
+<p align="center">
+  <a href="https://narmi924.github.io/zerolang-demos/#zh"><img src="fire.gif" width="100%" alt="试玩火彩。一块黑石头在纸上滚动，随着反弹次数增加亮成钻石，散开细小的彩虹。"></a>
+</p>
+<p align="center"><a href="https://narmi924.github.io/zerolang-demos/#zh">试玩火彩</a> &nbsp; <a href="fire.hex">1,021 字节的 Wasm 核心</a></p>
+
+核心每次追踪一条光线、一个波长。射入石头、在 57 个切面之间反弹、落到纸上，走的都是同一段循环，所以弹 32 次和弹 1 次用的是同样的字节。切面数据、灯光、纸的底色和交互由网页提供。
 
 ## 相遇
 
 把一个星系扔向另一个，看引力甩出长尾和圆环。最多 176,000 颗星，画面照着老天文台的玻璃底片来，星是黑的，天是亮的。
 
 <p align="center">
-  <a href="https://narmi924.github.io/zerolang-demos/#zh"><img src="encounter.gif" width="100%" alt="试玩相遇。两个旋涡星系擦肩而过，甩出长长的弧形尾巴。"></a>
+  <a href="https://narmi924.github.io/zerolang-demos/encounter.html#zh"><img src="encounter.gif" width="100%" alt="试玩相遇。两个旋涡星系擦肩而过，甩出长长的弧形尾巴。"></a>
 </p>
-<p align="center"><a href="https://narmi924.github.io/zerolang-demos/#zh">试玩相遇</a> &nbsp; <a href="encounter.hex">434 字节的 Wasm 核心</a></p>
+<p align="center"><a href="https://narmi924.github.io/zerolang-demos/encounter.html#zh">试玩相遇</a> &nbsp; <a href="encounter.hex">434 字节的 Wasm 核心</a></p>
+
+## 暗室
+
+十秒过完一个白天。把时间拖回早晨，看窗格的影子从墙上滑到书桌上。切到同一时刻的「精简」版，再看一眼木地板，窗户的倒影去哪儿了？
+
+<p align="center">
+  <a href="https://narmi924.github.io/zerolang-demos/room.html#zh"><img src="room.gif" width="100%" alt="试玩暗室。阳光扫过书桌、椅子和楼梯，木地板上映着窗户。"></a>
+</p>
+<p align="center"><a href="https://narmi924.github.io/zerolang-demos/room.html#zh">试玩暗室</a> &nbsp; <a href="room-studio.hex">影棚版 1,394 字节</a> &nbsp; <a href="room.hex">精简版 640 字节</a></p>
+
+两版都用 Wasm 逐像素计算光线。精简版从每个朝阳的表面点向太阳发出一条射线。影棚版对太阳的不同位置采样，追踪地板上的倒影，还用穿过窗口的十二条射线估算反射到室内的光。字节数按打包后的 Wasm 模块计算，场景、相机和交互由网页提供。
 
 ## 再生
 
